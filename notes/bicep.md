@@ -1,0 +1,61 @@
+# bicep
+bicep is microsoft's declarative infrastructure as code (IaC) language for azure.
+instead of manually creating ADLS, ADF, DBX workspace and other resources, you can define them in code and deploy them using azure CLI.
+
+> installations
+1. install azure cli `winget install -e --id Microsoft.AzureCLI`
+2. restart powershell
+3. verify `az --version`
+4. install bicep `az bicep install`
+5. verify `az bicep version`
+
+> connect to azure subscription
+1. `az login`
+2. list available subscriptions `az account list --output table`
+3. select your subscription `az account set --subscription "<subscription-id>"`
+4. verify active subcription `az account show --output table`
+
+> file structure
+infra/
+    main.bicep - main entry point that coordinates deployment
+    main.bicepparam - environment specific parameter values
+    modules/
+        storage.bicep - adls containers
+        datafactory.bicep - adf
+        keyvault.bicep - key vault
+        monitoring.bicep- log analytics workspace
+
+> deploy
+1. compile `az bicep build --file infra/main.bicep`
+
+2. validate 
+```bash
+az deployment group validate `
+  --resource-group "NewBench" `
+  --parameters infra/main.bicepparam
+```
+
+3. preview changes 
+```bash
+az deployment group what-if `
+  --resource-group "NewBench" `
+  --parameters infra/main.bicepparam `
+  --mode Incremental
+```
+
+4. deploy 
+```bash
+az deployment group create `
+  --name devankshi-hdp-infrastructure `
+  --resource-group "NewBench" `
+  --parameters infra/main.bicepparam `
+  --mode Incremental
+```
+
+5. verify resources
+```bash
+az resource list `
+  --resource-group "NewBench" `
+  --tag owner=devankshi `
+  --output table
+```
