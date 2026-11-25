@@ -18,6 +18,8 @@ param storageAccountName string
 param dataFactoryName string
 param keyVaultName string
 param workspaceName string
+param databricksWorkspaceName string
+param databricksManagedRgName string
 
 var tags = {
   project: projectName
@@ -54,6 +56,17 @@ module keyVault './modules/keyvault.bicep' = {
   }
 }
 
+module databricks './modules/databricks.bicep' = {
+  name: 'deploy-databricks-${owner}'
+
+  params: {
+    location: location
+    databricksWorkspaceName: databricksWorkspaceName
+    managedResourceGroupName: databricksManagedRgName
+    tags: tags
+  }
+}
+
 module monitoring './modules/monitoring.bicep' = {
   name: 'deploy-monitoring-${owner}'
   params: {
@@ -66,4 +79,5 @@ module monitoring './modules/monitoring.bicep' = {
 output storageName string = storage.outputs.storageAccountName
 output adfPrincipalId string = dataFactory.outputs.principalId
 output keyVaultUri string = keyVault.outputs.keyVaultUri
+output databricksUrl string = databricks.outputs.workspaceUrl
 output logAnalyticsId string = monitoring.outputs.workspaceId

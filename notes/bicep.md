@@ -58,4 +58,11 @@ az resource list `
   --resource-group "NewBench" `
   --tag owner=devankshi `
   --output table
+
+# or
+
+az resource list `
+  --resource-group "NewBench" `
+  --query "[?tags.owner=='devankshi'].{Name:name, Type:type, Location:location}" `
+  --output table
 ```
