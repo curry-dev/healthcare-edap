@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.49.2.45890",
-      "templateHash": "3946901088736268393"
+      "templateHash": "9996309388234410676"
     }
   },
   "parameters": {
@@ -46,6 +46,18 @@
     },
     "databricksManagedRgName": {
       "type": "string"
+    },
+    "synapseWorkspaceName": {
+      "type": "string"
+    },
+    "synapseManagedRgName": {
+      "type": "string"
+    },
+    "sqlAdministratorLogin": {
+      "type": "string"
+    },
+    "sqlAdministratorPassword": {
+      "type": "securestring"
     }
   },
   "variables": {
@@ -85,7 +97,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.49.2.45890",
-              "templateHash": "15745553335231796048"
+              "templateHash": "3145794013464514641"
             }
           },
           "parameters": {
@@ -104,7 +116,8 @@
               "landing",
               "bronze",
               "silver",
-              "gold"
+              "gold",
+              "synapse"
             ]
           },
           "resources": [
@@ -392,6 +405,117 @@
     {
       "type": "Microsoft.Resources/deployments",
       "apiVersion": "2025-04-01",
+      "name": "[format('deploy-synapse-{0}', parameters('owner'))]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "location": {
+            "value": "[parameters('location')]"
+          },
+          "synapseWorkspaceName": {
+            "value": "[parameters('synapseWorkspaceName')]"
+          },
+          "managedResourceGroupName": {
+            "value": "[parameters('synapseManagedRgName')]"
+          },
+          "storageAccountName": {
+            "value": "[reference(resourceId('Microsoft.Resources/deployments', format('deploy-storage-{0}', parameters('owner'))), '2025-04-01').outputs.storageAccountName.value]"
+          },
+          "sqlAdministratorLogin": {
+            "value": "[parameters('sqlAdministratorLogin')]"
+          },
+          "sqlAdministratorPassword": {
+            "value": "[parameters('sqlAdministratorPassword')]"
+          },
+          "tags": {
+            "value": "[variables('tags')]"
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.49.2.45890",
+              "templateHash": "14840719199643997366"
+            }
+          },
+          "parameters": {
+            "location": {
+              "type": "string"
+            },
+            "synapseWorkspaceName": {
+              "type": "string"
+            },
+            "storageAccountName": {
+              "type": "string"
+            },
+            "managedResourceGroupName": {
+              "type": "string"
+            },
+            "sqlAdministratorLogin": {
+              "type": "string"
+            },
+            "sqlAdministratorPassword": {
+              "type": "securestring"
+            },
+            "tags": {
+              "type": "object"
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Synapse/workspaces",
+              "apiVersion": "2021-06-01",
+              "name": "[parameters('synapseWorkspaceName')]",
+              "location": "[parameters('location')]",
+              "tags": "[parameters('tags')]",
+              "identity": {
+                "type": "SystemAssigned"
+              },
+              "properties": {
+                "defaultDataLakeStorage": {
+                  "accountUrl": "[format('https://{0}.dfs.core.windows.net', parameters('storageAccountName'))]",
+                  "filesystem": "synapse"
+                },
+                "managedResourceGroupName": "[parameters('managedResourceGroupName')]",
+                "sqlAdministratorLogin": "[parameters('sqlAdministratorLogin')]",
+                "sqlAdministratorLoginPassword": "[parameters('sqlAdministratorPassword')]",
+                "publicNetworkAccess": "Enabled"
+              }
+            }
+          ],
+          "outputs": {
+            "workspaceId": {
+              "type": "string",
+              "value": "[resourceId('Microsoft.Synapse/workspaces', parameters('synapseWorkspaceName'))]"
+            },
+            "workspaceName": {
+              "type": "string",
+              "value": "[parameters('synapseWorkspaceName')]"
+            },
+            "principalId": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.Synapse/workspaces', parameters('synapseWorkspaceName')), '2021-06-01', 'full').identity.principalId]"
+            },
+            "serverlessSqlEndpoint": {
+              "type": "string",
+              "value": "[reference(resourceId('Microsoft.Synapse/workspaces', parameters('synapseWorkspaceName')), '2021-06-01').connectivityEndpoints.sqlOnDemand]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Resources/deployments', format('deploy-storage-{0}', parameters('owner')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
       "name": "[format('deploy-monitoring-{0}', parameters('owner'))]",
       "properties": {
         "expressionEvaluationOptions": {
@@ -468,13 +592,21 @@
       "type": "string",
       "value": "[reference(resourceId('Microsoft.Resources/deployments', format('deploy-keyvault-{0}', parameters('owner'))), '2025-04-01').outputs.keyVaultUri.value]"
     },
+    "logAnalyticsId": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Resources/deployments', format('deploy-monitoring-{0}', parameters('owner'))), '2025-04-01').outputs.workspaceId.value]"
+    },
     "databricksUrl": {
       "type": "string",
       "value": "[reference(resourceId('Microsoft.Resources/deployments', format('deploy-databricks-{0}', parameters('owner'))), '2025-04-01').outputs.workspaceUrl.value]"
     },
-    "logAnalyticsId": {
+    "synapsePrincipalId": {
       "type": "string",
-      "value": "[reference(resourceId('Microsoft.Resources/deployments', format('deploy-monitoring-{0}', parameters('owner'))), '2025-04-01').outputs.workspaceId.value]"
+      "value": "[reference(resourceId('Microsoft.Resources/deployments', format('deploy-synapse-{0}', parameters('owner'))), '2025-04-01').outputs.principalId.value]"
+    },
+    "synapseSqlEndpoint": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Resources/deployments', format('deploy-synapse-{0}', parameters('owner'))), '2025-04-01').outputs.serverlessSqlEndpoint.value]"
     }
   }
 }

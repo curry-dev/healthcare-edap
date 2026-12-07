@@ -18,8 +18,20 @@ param storageAccountName string
 param dataFactoryName string
 param keyVaultName string
 param workspaceName string
+
 param databricksWorkspaceName string
 param databricksManagedRgName string
+
+
+param synapseWorkspaceName string
+param synapseManagedRgName string
+
+param sqlAdministratorLogin string
+
+@secure()
+param sqlAdministratorPassword string
+
+
 
 var tags = {
   project: projectName
@@ -67,6 +79,20 @@ module databricks './modules/databricks.bicep' = {
   }
 }
 
+module synapse './modules/synapse.bicep' = {
+  name: 'deploy-synapse-${owner}'
+
+  params: {
+    location: location
+    synapseWorkspaceName: synapseWorkspaceName
+    managedResourceGroupName: synapseManagedRgName
+    storageAccountName: storage.outputs.storageAccountName
+    sqlAdministratorLogin: sqlAdministratorLogin
+    sqlAdministratorPassword: sqlAdministratorPassword
+    tags: tags
+  }
+}
+
 module monitoring './modules/monitoring.bicep' = {
   name: 'deploy-monitoring-${owner}'
   params: {
@@ -79,5 +105,8 @@ module monitoring './modules/monitoring.bicep' = {
 output storageName string = storage.outputs.storageAccountName
 output adfPrincipalId string = dataFactory.outputs.principalId
 output keyVaultUri string = keyVault.outputs.keyVaultUri
-output databricksUrl string = databricks.outputs.workspaceUrl
 output logAnalyticsId string = monitoring.outputs.workspaceId
+
+output databricksUrl string = databricks.outputs.workspaceUrl
+output synapsePrincipalId string = synapse.outputs.principalId
+output synapseSqlEndpoint string = synapse.outputs.serverlessSqlEndpoint

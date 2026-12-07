@@ -25,17 +25,42 @@ infra/
         keyvault.bicep - key vault
         monitoring.bicep- log analytics workspace
 
-> deploy
-1. compile `az bicep build --file infra/main.bicep`
 
-2. validate 
+
+> deploy
+
+0. set password securely in terminal env
+```powershell
+$securePassword = Read-Host "Enter Synapse SQL admin password" -AsSecureString
+
+$env:HDP_SQL_PASSWORD = [System.Net.NetworkCredential]::new("", $securePassword).Password
+```
+
+1. check azure resource providers
+```bash
+az provider show `
+  --namespace Microsoft.Synapse `
+  --query registrationState `
+  --output tsv
+```
+>>> should return 'Registered'. if not, register them with:
+```bash
+az provider register --namespace Microsoft.Synapse
+```
+
+2. compile the bicep template
+```bash
+az bicep build --file infra/main.bicep
+```
+
+3. validate 
 ```bash
 az deployment group validate `
   --resource-group "NewBench" `
   --parameters infra/main.bicepparam
 ```
 
-3. preview changes 
+4. preview changes with what-if
 ```bash
 az deployment group what-if `
   --resource-group "NewBench" `
@@ -43,7 +68,7 @@ az deployment group what-if `
   --mode Incremental
 ```
 
-4. deploy 
+5. deploy 
 ```bash
 az deployment group create `
   --name devankshi-hdp-infrastructure `
@@ -52,7 +77,7 @@ az deployment group create `
   --mode Incremental
 ```
 
-5. verify resources
+6. verify resources
 ```bash
 az resource list `
   --resource-group "NewBench" `
@@ -66,3 +91,10 @@ az resource list `
   --query "[?tags.owner=='devankshi'].{Name:name, Type:type, Location:location}" `
   --output table
 ```
+
+7. remove password from terminal env
+```bash
+Remove-Item Env:HDP_SQL_PASSWORD
+Remove-Variable securePassword
+```
+
