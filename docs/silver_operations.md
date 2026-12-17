@@ -97,3 +97,9 @@ Tests: `python -m unittest discover -s tests -p test_silver_quality.py`.
 Spark tests require a local Spark runtime. Operational Delta writes and ADF/Databricks
 runtime tests must be checked in Azure; local static checks alone do not validate
 permissions, Spark Connect/Delta behavior, or production performance.
+
+## Privacy replay note
+
+See [Silver privacy review](silver_privacy.md) for identifier minimization,
+schema review rules and required replay after the privacy change. Do not use
+skip_completed=true for a partition processed before that change.
