@@ -291,7 +291,7 @@ class SilverValidation:
               .withColumn("ingest_date", F.col("ingest_date").cast("date"))
               .withColumn("validated_at", F.current_timestamp()))
         path = f"{self.silver}/_ops/validation"
-        mode = "append" if DeltaTable.isDeltaTable(self.spark, path) else "errorifexists"
+        mode = "append"  # Serverless supports append for initial Delta creation and subsequent events.
         (df.write.format("delta").mode(mode).option("delta.enableDeletionVectors", "false").save(path))
         return df
 

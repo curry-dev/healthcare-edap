@@ -2,7 +2,6 @@
 from contextlib import contextmanager
 import json
 from uuid import uuid4
-from delta.tables import DeltaTable
 from pyspark.sql import functions as F
 from modules.common.processing_control import completed_partition, update_control
 
@@ -43,7 +42,7 @@ class SilverRun:
                 .withColumn("event_at", F.current_timestamp()))
 
     def _append(self, event):
-        mode = "append" if DeltaTable.isDeltaTable(self.spark, self.audit_path) else "errorifexists"
+        mode = "append"  # Serverless supports append for initial Delta creation and subsequent events.
         (event.write.format("delta").mode(mode)
          .option("delta.enableDeletionVectors", "false").save(self.audit_path))
 

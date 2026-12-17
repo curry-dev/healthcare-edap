@@ -10,8 +10,9 @@ def merge_to_silver(spark, df, target_path, keys):
     required = set(keys) | {"_row_hash", "_ingest_date"}
     if not keys or not required.issubset(df.columns):
         raise ValueError("Missing MERGE keys or metadata")
+    # First-write append is safe only with the existing single-writer job assumption.
     if not DeltaTable.isDeltaTable(spark, target_path):
-        (df.write.format("delta").mode("errorifexists")
+        (df.write.format("delta").mode("append")
             .option("delta.enableDeletionVectors", "false").save(target_path))
         return "created"
 

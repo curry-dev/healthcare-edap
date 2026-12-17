@@ -13,8 +13,9 @@ def completed_partition(spark, path, ingest_date):
 
 def update_control(spark, path, event):
     """Latest attempt status per dataset/partition; never advances on a failed run."""
+    # First-write append assumes the job has a single writer per dataset.
     if not DeltaTable.isDeltaTable(spark, path):
-        (event.write.format("delta").mode("errorifexists")
+        (event.write.format("delta").mode("append")
          .option("delta.enableDeletionVectors", "false").save(path))
         return
     target = DeltaTable.forPath(spark, path)

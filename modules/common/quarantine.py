@@ -1,4 +1,3 @@
-from delta.tables import DeltaTable
 from pyspark.sql import functions as F
 
 
@@ -12,6 +11,6 @@ def write_quarantine(spark, rejected, path, run, source_path):
                .withColumn("_quarantine_bronze_path", F.lit(source_path))
                .withColumn("_quarantined_at", F.current_timestamp()))
     # One dataset per path; writes are serialized by the job's max_concurrent_runs=1.
-    mode = "append" if DeltaTable.isDeltaTable(spark, path) else "errorifexists"
+    mode = "append"  # Serverless supports append for initial Delta creation and subsequent events.
     (records.write.format("delta").mode(mode)
      .option("delta.enableDeletionVectors", "false").save(path))
