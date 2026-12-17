@@ -1,0 +1,16 @@
+{
+	"name": "adf-devankshi-hdp",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "westus2",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "d5c1468b-2030-4e2d-b00f-a8a22fb31040",
+		"tenantId": "5df7bfe8-c66e-4465-9a6b-7636fd5c6dd8"
+	}
+}
