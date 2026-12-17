@@ -110,7 +110,7 @@
 										"value": "json",
 										"activities": [
 											{
-												"name": "json",
+												"name": "copy FHIR bundles as-is",
 												"type": "Copy",
 												"dependsOn": [],
 												"policy": {
@@ -123,16 +123,7 @@
 												"userProperties": [],
 												"typeProperties": {
 													"source": {
-														"type": "JsonSource",
-														"additionalColumns": [
-															{
-																"name": "updated_at",
-																"value": {
-																	"value": "@utcnow()",
-																	"type": "Expression"
-																}
-															}
-														],
+														"type": "BinarySource",
 														"storeSettings": {
 															"type": "AzureBlobFSReadSettings",
 															"recursive": true,
@@ -140,24 +131,21 @@
 															"enablePartitionDiscovery": false
 														},
 														"formatSettings": {
-															"type": "JsonReadSettings"
+															"type": "BinaryReadSettings"
 														}
 													},
 													"sink": {
-														"type": "ParquetSink",
+														"type": "BinarySink",
 														"storeSettings": {
 															"type": "AzureBlobFSWriteSettings",
 															"copyBehavior": "PreserveHierarchy"
-														},
-														"formatSettings": {
-															"type": "ParquetWriteSettings"
 														}
 													},
 													"enableStaging": false
 												},
 												"inputs": [
 													{
-														"referenceName": "DS_Landing_JSON",
+														"referenceName": "DS_Landing_FHIR_Binary",
 														"type": "DatasetReference",
 														"parameters": {
 															"pFolderName": {
@@ -169,7 +157,7 @@
 												],
 												"outputs": [
 													{
-														"referenceName": "DS_Bronze_Parquet",
+														"referenceName": "DS_Bronze_FHIR_Binary",
 														"type": "DatasetReference",
 														"parameters": {
 															"pFolderName": {
