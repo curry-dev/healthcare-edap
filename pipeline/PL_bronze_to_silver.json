@@ -1,25 +1,59 @@
 {
-	"name": "PL_bronze_to_silver",
-	"properties": {
-		"activities": [
-			{
-				"name": "Job1",
-				"type": "DatabricksJob",
-				"dependsOn": [],
-				"policy": {
-					"timeout": "0.12:00:00",
-					"retry": 0,
-					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"linkedServiceName": {
-					"referenceName": "LS_DBX_Healthcare",
-					"type": "LinkedServiceReference"
-				}
-			}
-		],
-		"annotations": []
-	}
+  "name": "PL_bronze_to_silver",
+  "properties": {
+    "activities": [
+      {
+        "name": "Run bronze to silver job",
+        "type": "DatabricksJob",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "linkedServiceName": {
+          "referenceName": "LS_DBX_Healthcare",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "jobId": {
+            "value": "@pipeline().parameters.databricksJobId",
+            "type": "Expression"
+          },
+          "jobParameters": {
+            "sources": {
+              "value": "@string(pipeline().parameters.sources)",
+              "type": "Expression"
+            },
+            "ingest_date": {
+              "value": "@pipeline().parameters.ingestDate",
+              "type": "Expression"
+            },
+            "batch_id": {
+              "value": "@pipeline().parameters.batchId",
+              "type": "Expression"
+            }
+          }
+        }
+      }
+    ],
+    "annotations": [],
+    "parameters": {
+      "sources": {
+        "type": "array"
+      },
+      "ingestDate": {
+        "type": "string"
+      },
+      "batchId": {
+        "type": "string"
+      },
+      "databricksJobId": {
+        "type": "string"
+      }
+    }
+  }
 }
