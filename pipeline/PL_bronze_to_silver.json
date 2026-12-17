@@ -19,10 +19,7 @@
           "type": "LinkedServiceReference"
         },
         "typeProperties": {
-          "jobId": {
-            "value": "@pipeline().parameters.databricksJobId",
-            "type": "Expression"
-          },
+          "jobId": "788810607058202",
           "jobParameters": {
             "sources": {
               "value": "@string(pipeline().parameters.sources)",
@@ -49,9 +46,6 @@
         "type": "string"
       },
       "batchId": {
-        "type": "string"
-      },
-      "databricksJobId": {
         "type": "string"
       }
     }

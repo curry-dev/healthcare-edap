@@ -13,6 +13,10 @@
     {
       "name": "batch_id",
       "default": "{{job.run_id}}"
+    },
+    {
+      "name": "storage_account",
+      "default": "adlsdevankshihdp"
     }
   ],
   "git_source": {
@@ -22,17 +26,31 @@
   },
   "tasks": [
     {
-      "task_key": "ForEach_Source",
+      "task_key": "Resolve_Datasets",
+      "notebook_task": {
+        "notebook_path": "notebook/NB_Resolve_Datasets.ipynb",
+        "source": "GIT"
+      },
+      "max_retries": 2
+    },
+    {
+      "task_key": "ForEach_Dataset",
+      "depends_on": [
+        {
+          "task_key": "Resolve_Datasets"
+        }
+      ],
       "for_each_task": {
-        "inputs": "{{job.parameters.sources}}",
+        "inputs": "{{tasks.Resolve_Datasets.values.datasets}}",
         "concurrency": 4,
         "task": {
-          "task_key": "Transform_Source",
+          "task_key": "Transform_Dataset",
           "notebook_task": {
-            "notebook_path": "notebook/NB_silver_transformations",
+            "notebook_path": "notebook/NB_silver_transformations.ipynb",
             "source": "GIT",
             "base_parameters": {
-              "source": "{{input}}"
+              "source": "{{input.source}}",
+              "dataset_name": "{{input.dataset_name}}"
             }
           },
           "max_retries": 2

@@ -80,10 +80,6 @@
             "batchId": {
               "value": "@pipeline().RunId",
               "type": "Expression"
-            },
-            "databricksJobId": {
-              "value": "@pipeline().parameters.databricksJobId",
-              "type": "Expression"
             }
           }
         }
@@ -96,16 +92,12 @@
         "defaultValue": [
           "ehr_csv",
           "claims",
-          "ehr_fhir",
           "reference"
         ]
       },
       "ingestDate": {
         "type": "string",
         "defaultValue": ""
-      },
-      "databricksJobId": {
-        "type": "string"
       }
     },
     "variables": {
