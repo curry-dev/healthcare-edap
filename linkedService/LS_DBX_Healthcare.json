@@ -1,0 +1,12 @@
+{
+	"name": "LS_DBX_Healthcare",
+	"properties": {
+		"annotations": [],
+		"type": "AzureDatabricks",
+		"typeProperties": {
+			"domain": "https://adb-7405611436900304.4.azuredatabricks.net",
+			"authentication": "MSI",
+			"workspaceResourceId": "/subscriptions/e622c8da-9640-4fa9-973f-6f0621566603/resourceGroups/NewBench/providers/Microsoft.Databricks/workspaces/dbw-devankshi-hdp"
+		}
+	}
+}
