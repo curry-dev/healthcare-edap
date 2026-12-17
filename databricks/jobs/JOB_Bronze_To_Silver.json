@@ -17,6 +17,18 @@
     {
       "name": "storage_account",
       "default": "adlsdevankshihdp"
+    },
+    {
+      "name": "catalog",
+      "default": "hdp"
+    },
+    {
+      "name": "strict_references",
+      "default": "false"
+    },
+    {
+      "name": "skip_completed",
+      "default": "false"
     }
   ],
   "git_source": {
@@ -56,6 +68,34 @@
           "max_retries": 2
         }
       }
+    },
+    {
+      "task_key": "Validate_Silver",
+      "depends_on": [
+        {
+          "task_key": "ForEach_Dataset"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "notebook/NB_Validate_Silver.ipynb",
+        "source": "GIT"
+      },
+      "max_retries": 0
+    },
+    {
+      "task_key": "Register_Silver_Tables",
+      "depends_on": [
+        {
+          "task_key": "Validate_Silver"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "notebook/NB_Register_Silver_Tables.ipynb",
+        "source": "GIT"
+      },
+      "max_retries": 0
     }
   ]
 }

@@ -103,3 +103,9 @@ permissions, Spark Connect/Delta behavior, or production performance.
 See [Silver privacy review](silver_privacy.md) for identifier minimization,
 schema review rules and required replay after the privacy change. Do not use
 skip_completed=true for a partition processed before that change.
+
+## Post-MERGE validation and catalog registration
+
+See [Silver validation and Unity Catalog](silver_validation_and_catalog.md)
+for the new final job tasks, permissions, independent Bronze key reconciliation,
+foreign-key checks, aggregate validation results and external table registration.
