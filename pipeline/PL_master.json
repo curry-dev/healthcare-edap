@@ -1,109 +1,115 @@
 {
-  "name": "PL_master",
-  "properties": {
-    "activities": [
-      {
-        "name": "Set effective ingest date",
-        "type": "SetVariable",
-        "dependsOn": [],
-        "typeProperties": {
-          "variableName": "effectiveIngestDate",
-          "value": {
-            "value": "@if(empty(pipeline().parameters.ingestDate),formatDateTime(utcNow(),'yyyy-MM-dd'),pipeline().parameters.ingestDate)",
-            "type": "Expression"
-          }
-        }
-      },
-      {
-        "name": "landing to bronze",
-        "type": "ExecutePipeline",
-        "dependsOn": [
-          {
-            "activity": "Set effective ingest date",
-            "dependencyConditions": [
-              "Succeeded"
-            ]
-          }
-        ],
-        "policy": {
-          "secureInput": false
-        },
-        "userProperties": [],
-        "typeProperties": {
-          "pipeline": {
-            "referenceName": "PL_landing_to_bronze",
-            "type": "PipelineReference"
-          },
-          "waitOnCompletion": true,
-          "parameters": {
-            "sources": {
-              "value": "@pipeline().parameters.sources",
-              "type": "Expression"
-            },
-            "ingestDate": {
-              "value": "@variables('effectiveIngestDate')",
-              "type": "Expression"
-            }
-          }
-        }
-      },
-      {
-        "name": "bronze to silver",
-        "type": "ExecutePipeline",
-        "dependsOn": [
-          {
-            "activity": "landing to bronze",
-            "dependencyConditions": [
-              "Succeeded"
-            ]
-          }
-        ],
-        "policy": {
-          "secureInput": false
-        },
-        "userProperties": [],
-        "typeProperties": {
-          "pipeline": {
-            "referenceName": "PL_bronze_to_silver",
-            "type": "PipelineReference"
-          },
-          "waitOnCompletion": true,
-          "parameters": {
-            "sources": {
-              "value": "@pipeline().parameters.sources",
-              "type": "Expression"
-            },
-            "ingestDate": {
-              "value": "@variables('effectiveIngestDate')",
-              "type": "Expression"
-            },
-            "batchId": {
-              "value": "@pipeline().RunId",
-              "type": "Expression"
-            }
-          }
-        }
-      }
-    ],
-    "annotations": [],
-    "parameters": {
-      "sources": {
-        "type": "array",
-        "defaultValue": [
-          "ehr_csv",
-          "claims",
-          "reference"
-        ]
-      },
-      "ingestDate": {
-        "type": "string",
-        "defaultValue": ""
-      }
-    },
-    "variables": {
-      "effectiveIngestDate": {
-        "type": "String"
-      }
-    }
-  }
+	"name": "PL_master",
+	"properties": {
+		"activities": [
+			{
+				"name": "Set effective ingest date",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "effectiveIngestDate",
+					"value": {
+						"value": "@if(empty(pipeline().parameters.ingestDate),formatDateTime(utcNow(),'yyyy-MM-dd'),pipeline().parameters.ingestDate)",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "landing to bronze",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "Set effective ingest date",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_landing_to_bronze",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"sources": {
+							"value": "@pipeline().parameters.sources",
+							"type": "Expression"
+						},
+						"ingestDate": {
+							"value": "@variables('effectiveIngestDate')",
+							"type": "Expression"
+						}
+					}
+				}
+			},
+			{
+				"name": "bronze to silver",
+				"type": "ExecutePipeline",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
+				"dependsOn": [
+					{
+						"activity": "landing to bronze",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_bronze_to_silver",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"sources": {
+							"value": "@pipeline().parameters.sources",
+							"type": "Expression"
+						},
+						"ingestDate": {
+							"value": "@variables('effectiveIngestDate')",
+							"type": "Expression"
+						},
+						"batchId": {
+							"value": "@pipeline().RunId",
+							"type": "Expression"
+						}
+					}
+				}
+			}
+		],
+		"parameters": {
+			"sources": {
+				"type": "array",
+				"defaultValue": [
+					"ehr_csv",
+					"claims",
+					"reference"
+				]
+			},
+			"ingestDate": {
+				"type": "string"
+			}
+		},
+		"variables": {
+			"effectiveIngestDate": {
+				"type": "String"
+			}
+		},
+		"annotations": []
+	}
 }
