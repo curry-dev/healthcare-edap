@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-devankshi-hdp"
+		},
+		"LS_SQL_Healthcare_password": {
+			"value": ""
+		},
+		"LS_ADLS_Healthcare_properties_typeProperties_url": {
+			"value": "https://adlsdevankshihdp.dfs.core.windows.net"
+		},
+		"LS_SQL_Healthcare_properties_typeProperties_server": {
+			"value": "USCAPHLTXTDP307"
+		},
+		"LS_SQL_Healthcare_properties_typeProperties_database": {
+			"value": "healthcare_data_platform"
+		},
+		"LS_SQL_Healthcare_properties_typeProperties_userName": {
+			"value": "adf_user"
+		}
+	}
+}
