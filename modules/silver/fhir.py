@@ -42,14 +42,14 @@ def transform_fhir_resources(df):
         return F.coalesce(*[F.col(p) for p in paths])
 
     def ts(*paths):
-        return F.to_timestamp(F.coalesce(*[F.col(p) for p in paths]))
+        return F.coalesce(*[F.col(p) for p in paths])
 
     # Some resource types use context as a non-reference object (e.g. DocumentReference).
     # The typed projection intentionally only extracts context.reference if present.
     return df.select(
         F.col("resourceType").alias("resource_type"),
         F.col("id").alias("resource_id"),
-        F.to_timestamp("meta.lastUpdated").alias("source_last_updated"),
+        F.col("meta.lastUpdated").alias("source_last_updated"),
         "status", "gender", F.col("birthDate").alias("birth_date"),
         ref("subject.reference", "patient.reference").alias("patient_reference"),
         ref("encounter.reference", "context.reference").alias("encounter_reference"),

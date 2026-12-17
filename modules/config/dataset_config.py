@@ -125,7 +125,32 @@ dataset_config = {'claims': {'source_path': 'claims/claims.csv',
                     'dedup_cols': ['resource_type', 'resource_id'],
                     'deduplicate': True,
                     'date_columns': ['birth_date'],
-                    'timestamp_columns': [],
+                    'timestamp_columns': ['source_last_updated', 'start_at', 'end_at'],
                     'decimal_columns': [],
                     'double_columns': [],
                     'integer_columns': []}}
+
+# Keys are always required. Optional predicates return TRUE for acceptable rows.
+# NULL predicate results fail closed. Medication chronology is initially a warning:
+# the supplied Synthea snapshot has 36 stop-before-start records.
+quality_config = {
+    "claims": {"required": ["patientid", "servicedate"]},
+    "conditions": {"rules": {"chronology": "stop IS NULL OR stop >= start"}},
+    "encounters": {"required": ["patient", "start"],
+                   "rules": {"chronology": "stop IS NULL OR stop >= start"}},
+    "medications": {"required": ["patient", "code", "start"],
+                    "rules": {"nonnegative_dispenses": "dispenses IS NULL OR dispenses >= 0"},
+                    "warnings": {"chronology": "stop IS NULL OR stop >= start"}},
+    "observations": {"required": ["patient", "code", "date"],
+                     "rules": {"numeric_value": "lower(coalesce(type, '')) <> 'numeric' OR try_cast(value AS DOUBLE) IS NOT NULL"}},
+    "patients": {"required": ["birthdate"],
+                 "rules": {"chronology": "deathdate IS NULL OR deathdate >= birthdate"}},
+    "procedures": {"rules": {"chronology": "stop IS NULL OR stop >= start"}},
+    "organizations": {"required": ["name"]},
+    "payers": {"required": ["name"]},
+    "providers": {"required": ["name", "organization"]},
+    "fhir_resources": {"rules": {"resource_type_format": "resource_type RLIKE '^[A-Z][A-Za-z0-9]*$'",
+                                 "resource_id_format": "resource_id RLIKE '^[A-Za-z0-9.-]{1,64}$'"}},
+}
+for _dataset, _config in dataset_config.items():
+    _config["quality"] = quality_config[_dataset]
