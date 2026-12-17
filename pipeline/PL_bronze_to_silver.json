@@ -13,7 +13,11 @@
 					"secureOutput": false,
 					"secureInput": false
 				},
-				"userProperties": []
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "LS_DBX_Healthcare",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"annotations": []
