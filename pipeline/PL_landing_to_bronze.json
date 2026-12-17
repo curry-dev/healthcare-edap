@@ -15,151 +15,190 @@
 					"batchCount": 4,
 					"activities": [
 						{
-							"name": "csv",
-							"type": "Copy",
+							"name": "select file format",
+							"type": "Switch",
 							"dependsOn": [],
-							"policy": {
-								"timeout": "0.12:00:00",
-								"retry": 2,
-								"retryIntervalInSeconds": 30,
-								"secureOutput": false,
-								"secureInput": false
-							},
 							"userProperties": [],
 							"typeProperties": {
-								"source": {
-									"type": "DelimitedTextSource",
-									"additionalColumns": [
-										{
-											"name": "updated_at",
-											"value": {
-												"value": "@utcnow()",
-												"type": "Expression"
+								"on": {
+									"value": "@if(equals(item(),'ehr_fhir'),'json',if(contains(createArray('ehr_csv','claims','reference'),item()),'csv','unsupported'))",
+									"type": "Expression"
+								},
+								"cases": [
+									{
+										"value": "csv",
+										"activities": [
+											{
+												"name": "csv",
+												"type": "Copy",
+												"dependsOn": [],
+												"policy": {
+													"timeout": "0.12:00:00",
+													"retry": 2,
+													"retryIntervalInSeconds": 30,
+													"secureOutput": false,
+													"secureInput": false
+												},
+												"userProperties": [],
+												"typeProperties": {
+													"source": {
+														"type": "DelimitedTextSource",
+														"additionalColumns": [
+															{
+																"name": "updated_at",
+																"value": {
+																	"value": "@utcnow()",
+																	"type": "Expression"
+																}
+															}
+														],
+														"storeSettings": {
+															"type": "AzureBlobFSReadSettings",
+															"recursive": true,
+															"wildcardFileName": "*.csv",
+															"enablePartitionDiscovery": false
+														},
+														"formatSettings": {
+															"type": "DelimitedTextReadSettings"
+														}
+													},
+													"sink": {
+														"type": "ParquetSink",
+														"storeSettings": {
+															"type": "AzureBlobFSWriteSettings",
+															"copyBehavior": "PreserveHierarchy"
+														},
+														"formatSettings": {
+															"type": "ParquetWriteSettings"
+														}
+													},
+													"enableStaging": false,
+													"translator": {
+														"type": "TabularTranslator",
+														"typeConversion": true,
+														"typeConversionSettings": {
+															"allowDataTruncation": true,
+															"treatBooleanAsNumber": false
+														}
+													}
+												},
+												"inputs": [
+													{
+														"referenceName": "DS_Landing_CSV",
+														"type": "DatasetReference",
+														"parameters": {
+															"pFolderName": "@item()"
+														}
+													}
+												],
+												"outputs": [
+													{
+														"referenceName": "DS_Bronze_Parquet",
+														"type": "DatasetReference",
+														"parameters": {
+															"pFolderName": {
+																"value": "@concat(\nitem(),\n'/ingest_date=',\nif(\nempty(pipeline().parameters.ingestDate),\nformatDateTime(utcNow(),'yyyy-MM-dd'),\npipeline().parameters.ingestDate\n)\n)",
+																"type": "Expression"
+															}
+														}
+													}
+												]
 											}
-										}
-									],
-									"storeSettings": {
-										"type": "AzureBlobFSReadSettings",
-										"recursive": true,
-										"wildcardFileName": "*.csv",
-										"enablePartitionDiscovery": false
+										]
 									},
-									"formatSettings": {
-										"type": "DelimitedTextReadSettings"
-									}
-								},
-								"sink": {
-									"type": "ParquetSink",
-									"storeSettings": {
-										"type": "AzureBlobFSWriteSettings",
-										"copyBehavior": "PreserveHierarchy"
-									},
-									"formatSettings": {
-										"type": "ParquetWriteSettings"
-									}
-								},
-								"enableStaging": false,
-								"translator": {
-									"type": "TabularTranslator",
-									"typeConversion": true,
-									"typeConversionSettings": {
-										"allowDataTruncation": true,
-										"treatBooleanAsNumber": false
-									}
-								}
-							},
-							"inputs": [
-								{
-									"referenceName": "DS_Landing_CSV",
-									"type": "DatasetReference",
-									"parameters": {
-										"pFolderName": "@item()"
-									}
-								}
-							],
-							"outputs": [
-								{
-									"referenceName": "DS_Bronze_Parquet",
-									"type": "DatasetReference",
-									"parameters": {
-										"pFolderName": {
-											"value": "@concat(\nitem(),\n'/ingest_date=',\nif(\nempty(pipeline().parameters.ingestDate),\nformatDateTime(utcNow(),'yyyy-MM-dd'),\npipeline().parameters.ingestDate\n)\n)",
-											"type": "Expression"
-										}
-									}
-								}
-							]
-						},
-						{
-							"name": "json",
-							"type": "Copy",
-							"dependsOn": [],
-							"policy": {
-								"timeout": "0.12:00:00",
-								"retry": 2,
-								"retryIntervalInSeconds": 30,
-								"secureOutput": false,
-								"secureInput": false
-							},
-							"userProperties": [],
-							"typeProperties": {
-								"source": {
-									"type": "JsonSource",
-									"additionalColumns": [
-										{
-											"name": "updated_at",
-											"value": {
-												"value": "@utcnow()",
-												"type": "Expression"
+									{
+										"value": "json",
+										"activities": [
+											{
+												"name": "json",
+												"type": "Copy",
+												"dependsOn": [],
+												"policy": {
+													"timeout": "0.12:00:00",
+													"retry": 2,
+													"retryIntervalInSeconds": 30,
+													"secureOutput": false,
+													"secureInput": false
+												},
+												"userProperties": [],
+												"typeProperties": {
+													"source": {
+														"type": "JsonSource",
+														"additionalColumns": [
+															{
+																"name": "updated_at",
+																"value": {
+																	"value": "@utcnow()",
+																	"type": "Expression"
+																}
+															}
+														],
+														"storeSettings": {
+															"type": "AzureBlobFSReadSettings",
+															"recursive": true,
+															"wildcardFileName": "*.json",
+															"enablePartitionDiscovery": false
+														},
+														"formatSettings": {
+															"type": "JsonReadSettings"
+														}
+													},
+													"sink": {
+														"type": "ParquetSink",
+														"storeSettings": {
+															"type": "AzureBlobFSWriteSettings",
+															"copyBehavior": "PreserveHierarchy"
+														},
+														"formatSettings": {
+															"type": "ParquetWriteSettings"
+														}
+													},
+													"enableStaging": false
+												},
+												"inputs": [
+													{
+														"referenceName": "DS_Landing_JSON",
+														"type": "DatasetReference",
+														"parameters": {
+															"pFolderName": {
+																"value": "@item()",
+																"type": "Expression"
+															}
+														}
+													}
+												],
+												"outputs": [
+													{
+														"referenceName": "DS_Bronze_Parquet",
+														"type": "DatasetReference",
+														"parameters": {
+															"pFolderName": {
+																"value": "@concat(\nitem(),\n'/ingest_date=',\nif(\nempty(pipeline().parameters.ingestDate),\nformatDateTime(utcNow(),'yyyy-MM-dd'),\npipeline().parameters.ingestDate\n)\n)",
+																"type": "Expression"
+															}
+														}
+													}
+												]
 											}
-										}
-									],
-									"storeSettings": {
-										"type": "AzureBlobFSReadSettings",
-										"recursive": true,
-										"wildcardFileName": "*.json",
-										"enablePartitionDiscovery": false
-									},
-									"formatSettings": {
-										"type": "JsonReadSettings"
+										]
 									}
-								},
-								"sink": {
-									"type": "ParquetSink",
-									"storeSettings": {
-										"type": "AzureBlobFSWriteSettings",
-										"copyBehavior": "PreserveHierarchy"
-									},
-									"formatSettings": {
-										"type": "ParquetWriteSettings"
-									}
-								},
-								"enableStaging": false
-							},
-							"inputs": [
-								{
-									"referenceName": "DS_Landing_JSON",
-									"type": "DatasetReference",
-									"parameters": {
-										"pFolderName": {
-											"value": "@item()",
-											"type": "Expression"
+								],
+								"defaultActivities": [
+									{
+										"name": "unsupported source",
+										"type": "Fail",
+										"dependsOn": [],
+										"userProperties": [],
+										"typeProperties": {
+											"message": {
+												"value": "@concat('No file format configured for source: ',item())",
+												"type": "Expression"
+											},
+											"errorCode": "UNSUPPORTED_SOURCE"
 										}
 									}
-								}
-							],
-							"outputs": [
-								{
-									"referenceName": "DS_Bronze_Parquet",
-									"type": "DatasetReference",
-									"parameters": {
-										"pFolderName": {
-											"value": "@concat(\nitem(),\n'/ingest_date=',\nif(\nempty(pipeline().parameters.ingestDate),\nformatDateTime(utcNow(),'yyyy-MM-dd'),\npipeline().parameters.ingestDate\n)\n)",
-											"type": "Expression"
-										}
-									}
-								}
-							]
+								]
+							}
 						}
 					]
 				}
