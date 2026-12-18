@@ -1,0 +1,16 @@
+{
+  "name": "Healthcare EDAP",
+  "dataColors": [
+    "#0B7285",
+    "#2A9D8F",
+    "#457B9D",
+    "#F4A261",
+    "#6B7280",
+    "#D97757",
+    "#90BE6D",
+    "#7C83B5"
+  ],
+  "background": "#F5F7FA",
+  "foreground": "#18334A",
+  "tableAccent": "#0B7285"
+}

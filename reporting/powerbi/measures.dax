@@ -1,0 +1,30 @@
+// Add each measure individually in Power BI Desktop. Suggested home table: fact_encounter
+Total Patients = DISTINCTCOUNTNOBLANK(dim_patient[patient_key])
+Patients with Encounters = DISTINCTCOUNTNOBLANK(fact_encounter[patient_key])
+Total Encounters = COUNTROWS(fact_encounter)
+Inpatient Encounters = CALCULATE([Total Encounters], KEEPFILTERS(fact_encounter[encounterclass] = "inpatient"))
+Readmission Candidates = CALCULATE([Total Encounters], KEEPFILTERS(fact_encounter[readmission_30d_candidate] = TRUE()))
+Readmission Candidate Share = DIVIDE([Readmission Candidates], [Inpatient Encounters])
+Average Encounter Duration Hours = AVERAGE(fact_encounter[duration_hours])
+Encounter Claim Cost = SUM(fact_encounter[total_claim_cost])
+Encounter Payer Coverage = SUM(fact_encounter[payer_coverage])
+Encounter Uncovered Cost = [Encounter Claim Cost] - [Encounter Payer Coverage]
+Encounter Coverage Share = DIVIDE([Encounter Payer Coverage], [Encounter Claim Cost])
+Average Encounter Claim Cost = DIVIDE([Encounter Claim Cost], [Total Encounters])
+
+// Home table: fact_claim
+Total Claims = COUNTROWS(fact_claim)
+Primary Outstanding = SUM(fact_claim[outstanding1])
+Secondary Outstanding = SUM(fact_claim[outstanding2])
+Other Outstanding = SUM(fact_claim[outstandingp])
+
+// Home tables: respective facts
+Condition Records = COUNTROWS(fact_condition)
+Procedure Records = COUNTROWS(fact_procedure)
+Medication Records = COUNTROWS(fact_medication)
+Observation Records = COUNTROWS(fact_observation)
+Medication Cost = SUM(fact_medication[totalcost])
+Medication Coverage = SUM(fact_medication[payer_coverage])
+Procedure Base Cost = SUM(fact_procedure[base_cost])
+FHIR Resources = COUNTROWS(fact_fhir_resource)
+FHIR Patients = DISTINCTCOUNTNOBLANK(dim_fhir_patient[patient_key])
