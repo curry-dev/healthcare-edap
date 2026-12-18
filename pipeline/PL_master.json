@@ -96,7 +96,8 @@
 				"defaultValue": [
 					"ehr_csv",
 					"claims",
-					"reference"
+					"reference",
+					"ehr_fhir"
 				]
 			},
 			"ingestDate": {
