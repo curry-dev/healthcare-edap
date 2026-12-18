@@ -110,7 +110,7 @@
 										"value": "json",
 										"activities": [
 											{
-												"name": "copy FHIR bundles as-is",
+												"name": "json",
 												"type": "Copy",
 												"dependsOn": [],
 												"policy": {
@@ -123,7 +123,16 @@
 												"userProperties": [],
 												"typeProperties": {
 													"source": {
-														"type": "BinarySource",
+														"type": "JsonSource",
+														"additionalColumns": [
+															{
+																"name": "updated_at",
+																"value": {
+																	"value": "@utcnow()",
+																	"type": "Expression"
+																}
+															}
+														],
 														"storeSettings": {
 															"type": "AzureBlobFSReadSettings",
 															"recursive": true,
@@ -131,21 +140,66 @@
 															"enablePartitionDiscovery": false
 														},
 														"formatSettings": {
-															"type": "BinaryReadSettings"
+															"type": "JsonReadSettings"
 														}
 													},
 													"sink": {
-														"type": "BinarySink",
+														"type": "ParquetSink",
 														"storeSettings": {
 															"type": "AzureBlobFSWriteSettings",
 															"copyBehavior": "PreserveHierarchy"
+														},
+														"formatSettings": {
+															"type": "ParquetWriteSettings"
 														}
 													},
-													"enableStaging": false
+													"enableStaging": false,
+													"translator": {
+														"type": "TabularTranslator",
+														"mapComplexValuesToString": true,
+														"mappings": [
+															{
+																"source": {
+																	"path": "$['resourceType']"
+																},
+																"sink": {
+																	"name": "resourceType",
+																	"type": "String"
+																}
+															},
+															{
+																"source": {
+																	"path": "$['type']"
+																},
+																"sink": {
+																	"name": "type",
+																	"type": "String"
+																}
+															},
+															{
+																"source": {
+																	"path": "$['entry']"
+																},
+																"sink": {
+																	"name": "entry",
+																	"type": "String"
+																}
+															},
+															{
+																"source": {
+																	"path": "$['updated_at']"
+																},
+																"sink": {
+																	"name": "updated_at",
+																	"type": "String"
+																}
+															}
+														]
+													}
 												},
 												"inputs": [
 													{
-														"referenceName": "DS_Landing_FHIR_Binary",
+														"referenceName": "DS_Landing_JSON",
 														"type": "DatasetReference",
 														"parameters": {
 															"pFolderName": {
@@ -157,7 +211,7 @@
 												],
 												"outputs": [
 													{
-														"referenceName": "DS_Bronze_FHIR_Binary",
+														"referenceName": "DS_Bronze_Parquet",
 														"type": "DatasetReference",
 														"parameters": {
 															"pFolderName": {

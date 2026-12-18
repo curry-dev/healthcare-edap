@@ -109,3 +109,31 @@ skip_completed=true for a partition processed before that change.
 See [Silver validation and Unity Catalog](silver_validation_and_catalog.md)
 for the new final job tasks, permissions, independent Bronze key reconciliation,
 foreign-key checks, aggregate validation results and external table registration.
+
+## FHIR Bronze: JSON dataset to Parquet
+
+`PL_landing_to_bronze` uses the original `DS_Landing_JSON` and
+`DS_Bronze_Parquet` Copy branch again. ADF Copy Activity does not support
+native complex Parquet types, so the branch explicitly maps the full bundle
+`entry` array to a JSON string column using `mapComplexValuesToString`.
+`resourceType`, `type` and `updated_at` are scalar columns. The stale
+Patient-only imported Landing schema is removed; this is not an intentional
+flattening or filtering of the heterogeneous resource array.
+
+Databricks detects raw JSON or Parquet Bronze partitions and reconstructs the
+canonical resource schema from the complete serialized entry string (also
+accepts native array Parquet from Spark/Data Flow). A new run uses one format
+per partition. Do not mix raw JSON and Parquet files in the same date folder;
+back up obsolete files or use a fresh date. ADF may retain a .json filename
+for Parquet content; the reader checks the header for such names. Mixed
+content under identical extensions fails during parsing rather than skipping
+corrupt files. Legacy flattened/lossy Parquet must be reingested from Landing;
+the reader rejects missing bundle entries, resource IDs and known essential
+Synthea patient references/codings. Existing Bronze raw files are not deleted.
+
+Publish ADF Git changes, run landing-to-bronze for `["ehr_fhir"]` with the
+desired date, then run the Silver job with the same ingestion date. In a
+complete copy of this supplied data pack, expect 100 bundles and 162315
+top-level resources. Check actual FHIR row count and internal references
+before claiming a successful full-load reconciliation. Live ADF conversion
+and Serverless parsing still need runtime testing.
