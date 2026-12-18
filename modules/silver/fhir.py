@@ -14,14 +14,17 @@ QUANTITY = "STRUCT<value:DOUBLE,unit:STRING,system:STRING,code:STRING>"
 RESOURCE = f"""STRUCT<
  resourceType:STRING,id:STRING,meta:STRUCT<lastUpdated:STRING>,
  status:STRING,clinicalStatus:{CONCEPT},gender:STRING,birthDate:STRING,
- subject:{REFERENCE},patient:{REFERENCE},encounter:{REFERENCE},context:{REFERENCE},
+ subject:{REFERENCE},patient:{REFERENCE},encounter:{REFERENCE},
+ context:STRUCT<reference:STRING,encounter:ARRAY<{REFERENCE}>,period:{PERIOD}>,
+ item:ARRAY<STRUCT<encounter:ARRAY<{REFERENCE}>>>,
  medicationReference:{REFERENCE},serviceProvider:{REFERENCE},provider:{REFERENCE},
  code:{CONCEPT},medicationCodeableConcept:{CONCEPT},vaccineCode:{CONCEPT},
  class:STRUCT<system:STRING,code:STRING>,
  period:{PERIOD},performedPeriod:{PERIOD},effectivePeriod:{PERIOD},billablePeriod:{PERIOD},
  effectiveDateTime:STRING,performedDateTime:STRING,onsetDateTime:STRING,
  abatementDateTime:STRING,recordedDate:STRING,authoredOn:STRING,created:STRING,
- occurrenceDateTime:STRING,started:STRING,valueQuantity:{QUANTITY},
+ occurrenceDateTime:STRING,started:STRING,date:STRING,issued:STRING,recorded:STRING,
+ valueQuantity:{QUANTITY},
  valueCodeableConcept:{CONCEPT},
  component:ARRAY<STRUCT<code:{CONCEPT},valueQuantity:{QUANTITY},valueCodeableConcept:{CONCEPT}>>,
  claim:{REFERENCE},insurer:{REFERENCE},outcome:STRING>"""
@@ -114,15 +117,26 @@ def transform_fhir_resources(df):
     def ts(*paths):
         return F.coalesce(*[F.col(p) for p in paths])
 
-    # Some resource types use context as a non-reference object (e.g. DocumentReference).
-    # The typed projection intentionally only extracts context.reference if present.
+    # DocumentReference.context.encounter and Claim/EOB.item.encounter are
+    # arrays. Preserve an unambiguous encounter reference without multiplying
+    # the resource grain or arbitrarily selecting one of several encounters.
+    empty_refs = F.array().cast(f"ARRAY<{REFERENCE}>")
+    empty_items = F.array().cast(f"ARRAY<STRUCT<encounter:ARRAY<{REFERENCE}>>>")
+    item_refs = F.flatten(F.transform(F.coalesce("item", empty_items),
+                                     lambda item: F.coalesce(item["encounter"], empty_refs)))
+    nested_refs = F.concat(F.coalesce("context.encounter", empty_refs), item_refs)
+    reference_values = F.array_distinct(F.filter(
+        F.transform(nested_refs, lambda r: r["reference"]),
+        lambda r: r.isNotNull() & (F.trim(r) != "")))
+    single_nested = F.when(F.size(reference_values) == 1, F.get(reference_values, 0))
+
     return df.select(
         F.col("resourceType").alias("resource_type"),
         F.col("id").alias("resource_id"),
         F.col("meta.lastUpdated").alias("source_last_updated"),
         "status", "gender", F.col("birthDate").alias("birth_date"),
         ref("subject.reference", "patient.reference").alias("patient_reference"),
-        ref("encounter.reference", "context.reference").alias("encounter_reference"),
+        F.coalesce(ref("encounter.reference", "context.reference"), single_nested).alias("encounter_reference"),
         F.col("medicationReference.reference").alias("medication_reference"),
         F.col("serviceProvider.reference").alias("service_provider_reference"),
         F.col("provider.reference").alias("provider_reference"),
@@ -133,9 +147,10 @@ def transform_fhir_resources(df):
         F.col("class").alias("encounter_class"),
         ts("effectiveDateTime", "performedDateTime", "onsetDateTime", "occurrenceDateTime",
            "period.start", "performedPeriod.start", "effectivePeriod.start",
-           "billablePeriod.start", "authoredOn", "created", "started", "recordedDate").alias("start_at"),
+           "billablePeriod.start", "context.period.start", "authoredOn", "created",
+           "started", "recordedDate", "date", "issued", "recorded").alias("start_at"),
         ts("abatementDateTime", "period.end", "performedPeriod.end",
-           "effectivePeriod.end", "billablePeriod.end").alias("end_at"),
+           "effectivePeriod.end", "billablePeriod.end", "context.period.end").alias("end_at"),
         F.col("valueQuantity").alias("value_quantity"),
         F.col("valueCodeableConcept.coding").alias("value_codes"),
         F.col("component").alias("observation_components"),

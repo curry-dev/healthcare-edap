@@ -57,6 +57,45 @@ class FhirReaderTests(unittest.TestCase):
             self.assertEqual(a.schema, b.schema)
             self.assertEqual(a.collect(), b.collect())
 
+    def test_nested_encounter_links_and_timestamp_fallbacks(self):
+        from modules.silver.fhir import read_fhir_bundles, transform_fhir_resources
+        entries = [
+            {"resource": {"resourceType": "Claim", "id": "cl1",
+                          "item": [{"encounter": [{"reference": "urn:uuid:e1"}]},
+                                   {"encounter": [{"reference": "urn:uuid:e1"}]}, {}]}},
+            {"resource": {"resourceType": "ExplanationOfBenefit", "id": "eob1",
+                          "item": [{"encounter": [{"reference": "urn:uuid:e1"}]}]}},
+            {"resource": {"resourceType": "DocumentReference", "id": "doc1",
+                          "context": {"encounter": [{"reference": "urn:uuid:e1"}]},
+                          "date": "2026-12-17T01:02:03Z"}},
+            {"resource": {"resourceType": "Claim", "id": "multi",
+                          "item": [{"encounter": [{"reference": "urn:uuid:e1"},
+                                                   {"reference": "urn:uuid:e2"}]}]}},
+            {"resource": {"resourceType": "Provenance", "id": "prov",
+                          "recorded": "2026-12-17T04:05:06Z"}},
+        ]
+        bundle = {"resourceType": "Bundle", "type": "transaction", "entry": entries}
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / "json"
+            raw.mkdir()
+            (raw / "bundle.json").write_text(json.dumps(bundle))
+            pq = str(Path(tmp) / "parquet")
+            self.spark.createDataFrame(
+                [("Bundle", "transaction", json.dumps(entries))],
+                "resourceType STRING, type STRING, entry STRING"
+            ).write.mode("overwrite").parquet(pq)
+            a = transform_fhir_resources(read_fhir_bundles(self.spark, str(raw))).orderBy("resource_id")
+            b = transform_fhir_resources(read_fhir_bundles(self.spark, pq)).orderBy("resource_id")
+            self.assertEqual(a.schema, b.schema)
+            self.assertEqual(a.collect(), b.collect())
+            rows = {r.resource_id: r for r in a.collect()}
+            self.assertEqual(len(rows), 5)
+            for key in ("cl1", "eob1", "doc1"):
+                self.assertEqual(rows[key].encounter_reference, "urn:uuid:e1")
+            self.assertIsNone(rows["multi"].encounter_reference)
+            self.assertEqual(rows["doc1"].start_at, "2026-12-17T01:02:03Z")
+            self.assertEqual(rows["prov"].start_at, "2026-12-17T04:05:06Z")
+
     def test_lost_entry_rejected(self):
         from modules.silver.fhir import read_fhir_bundles
         with tempfile.TemporaryDirectory() as tmp:

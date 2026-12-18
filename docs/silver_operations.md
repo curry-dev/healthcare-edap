@@ -137,3 +137,26 @@ complete copy of this supplied data pack, expect 100 bundles and 162315
 top-level resources. Check actual FHIR row count and internal references
 before claiming a successful full-load reconciliation. Live ADF conversion
 and Serverless parsing still need runtime testing.
+
+### FHIR projection refinements
+
+The canonical resource reader now also retains only the relevant nested
+encounter references in DocumentReference.context.encounter and
+Claim/ExplanationOfBenefit.item.encounter, plus selected resource date fields.
+The existing encounter_reference column uses a nested fallback only when
+there is exactly one distinct populated encounter; direct references take
+precedence. Multiple encounters are not arbitrarily collapsed. A separate
+resource-to-encounter bridge may be useful in a future FHIR analytical model.
+
+Profiling the supplied pack found 8010 DocumentReference, 14397 Claim and
+14397 ExplanationOfBenefit resources with these nested encounter links, all
+resolving to FHIR Encounter IDs in the pack. DocumentReference date,
+Provenance recorded and report/observation issued timestamps provide fallback
+start_at values where earlier clinical date fields are absent.
+
+The Silver schema, business keys, privacy policy and row grain are unchanged.
+The same projection is used for JSON and Parquet. After deploying, rerun the
+existing FHIR partition with skip_completed=false to backfill the new values
+through MERGE. This does not introduce raw narratives/attachments or expose
+claim items as new Silver columns. Full FHIR claim-line/cost modeling is a
+separate future enhancement.
