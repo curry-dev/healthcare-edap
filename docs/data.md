@@ -128,3 +128,23 @@ a single JSON file contains a patient's entire recorded medical history, rather 
 4. relevant to government healthcare analytics
 
 NOTE: a person can qualify for both programs, aka dual eligibility.
+
+
+
+
+End-to-end testing and reconciliation
+
+Security and access control
+
+Power BI reporting
+
+Monitoring and alerting
+
+CI/CD and environment management
+
+Performance optimization
+
+Architecture documentation
+
+sqladminuser-d
+syn#pwd1

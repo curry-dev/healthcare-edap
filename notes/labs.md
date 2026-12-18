@@ -27,4 +27,43 @@ resource id - `/subscriptions/e622c8da-9640-4fa9-973f-6f0621566603/resourceGroup
 
 4. create external location `ext_<container>_devankshi_hdp` for each container (bronze, silver, gold)
 
-5. 
+
+
+
+# day 4
+
+1. create metadata driven transformation infrastructure by making a config table that dictates how a single notebook can be reused by automation
+
+2. create python modules for repititive transformations
+
+
+
+# day 5
+
+1. in ADF, create a master pipeline that invokes PL_landing_to_bronze first, then PL_bronze_to_silver.
+
+2. in PL_bronze_to_silver, invoke a databricks job while sending source parameter along, and let databricks handle the foreach loop for all sources
+
+3. additionally, for incomplete pipelines integrate git in adf
+
+4. also connect github with databricks, move the notebooks to git folder in workspace
+
+5. create 3 params in PL_master: sources, ingestDate, databricksJobId
+
+6. give contributor role to adf in databricks iam access
+
+
+
+
+
+job id
+788810607058202
+
+d5c1468b-2030-4e2d-b00f-a8a22fb31040
+
+
+todo:
+1. fhir transformations (json)
+2. any type of transformations left?
+3. MERGE the silver transformations
+4. DONE: PL_landing_to_bronze conditional file format copy
