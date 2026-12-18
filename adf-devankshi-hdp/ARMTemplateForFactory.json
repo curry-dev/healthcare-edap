@@ -461,6 +461,43 @@
 								}
 							}
 						}
+					},
+					{
+						"name": "silver to gold",
+						"type": "ExecutePipeline",
+						"dependsOn": [
+							{
+								"activity": "bronze to silver",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "PL_silver_to_gold",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"ingestDate": {
+									"value": "@variables('effectiveIngestDate')",
+									"type": "Expression"
+								},
+								"batchId": {
+									"value": "@pipeline().RunId",
+									"type": "Expression"
+								},
+								"databricksJobId": {
+									"value": "@pipeline().parameters.goldDatabricksJobId",
+									"type": "Expression"
+								}
+							}
+						}
 					}
 				],
 				"policy": {
@@ -478,6 +515,10 @@
 					},
 					"ingestDate": {
 						"type": "string"
+					},
+					"goldDatabricksJobId": {
+						"type": "string",
+						"defaultValue": "1083297474836589"
 					}
 				},
 				"variables": {
@@ -489,7 +530,68 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/PL_landing_to_bronze')]",
-				"[concat(variables('factoryId'), '/pipelines/PL_bronze_to_silver')]"
+				"[concat(variables('factoryId'), '/pipelines/PL_bronze_to_silver')]",
+				"[concat(variables('factoryId'), '/pipelines/PL_silver_to_gold')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/PL_silver_to_gold')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Run silver to gold job",
+						"type": "DatabricksJob",
+						"dependsOn": [],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"jobId": {
+								"value": "@pipeline().parameters.databricksJobId",
+								"type": "Expression"
+							},
+							"jobParameters": {
+								"ingest_date": {
+									"value": "@pipeline().parameters.ingestDate",
+									"type": "Expression"
+								},
+								"batch_id": {
+									"value": "@pipeline().parameters.batchId",
+									"type": "Expression"
+								}
+							}
+						},
+						"linkedServiceName": {
+							"referenceName": "LS_DBX_Healthcare",
+							"type": "LinkedServiceReference"
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"ingestDate": {
+						"type": "string"
+					},
+					"batchId": {
+						"type": "string"
+					},
+					"databricksJobId": {
+						"type": "string"
+					}
+				},
+				"annotations": []
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/LS_DBX_Healthcare')]"
 			]
 		},
 		{
