@@ -74,9 +74,9 @@ Increment MODEL_REVISION when model logic changes. Schema changes may require a 
    `databricks jobs create --json @databricks/jobs/JOB_silver_to_gold.json`.
    If using the UI, create two serverless notebook tasks in the order shown in the JSON,
    using Git source master. Keep concurrent runs at 1.
-3. Give the ADF linked-service identity CAN MANAGE RUN on this new job. Copy its numeric job ID.
+3. The dev job is deployed as JOB_silver_to_gold, numeric ID 1083297474836589. Verify that the ADF linked-service identity has CAN MANAGE RUN on this job.
 4. In ADF Git mode, publish the new PL_silver_to_gold and updated PL_master. Supply
-   the numeric job ID in master parameter `goldDatabricksJobId` (no real ID is invented).
+   the numeric job ID in master parameter `goldDatabricksJobId` if deploying to another workspace; dev defaults to 1083297474836589.
    PL_master waits for successful Bronze-to-Silver before passing its effective ingest date
    and batch ID to Gold. Gold processes all changed Silver models rather than filtering to
    the ADF sources or ingest date; this also picks up recovered historical partitions.
