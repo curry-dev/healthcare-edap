@@ -112,151 +112,232 @@
 							"batchCount": 4,
 							"activities": [
 								{
-									"name": "csv",
-									"type": "Copy",
+									"name": "select file format",
+									"type": "Switch",
 									"dependsOn": [],
-									"policy": {
-										"timeout": "0.12:00:00",
-										"retry": 2,
-										"retryIntervalInSeconds": 30,
-										"secureOutput": false,
-										"secureInput": false
-									},
 									"userProperties": [],
 									"typeProperties": {
-										"source": {
-											"type": "DelimitedTextSource",
-											"additionalColumns": [
-												{
-													"name": "updated_at",
-													"value": {
-														"value": "@utcnow()",
-														"type": "Expression"
+										"on": {
+											"value": "@if(equals(item(),'ehr_fhir'),'json',if(contains(createArray('ehr_csv','claims','reference'),item()),'csv','unsupported'))",
+											"type": "Expression"
+										},
+										"cases": [
+											{
+												"value": "csv",
+												"activities": [
+													{
+														"name": "csv",
+														"type": "Copy",
+														"dependsOn": [],
+														"policy": {
+															"timeout": "0.12:00:00",
+															"retry": 2,
+															"retryIntervalInSeconds": 30,
+															"secureOutput": false,
+															"secureInput": false
+														},
+														"userProperties": [],
+														"typeProperties": {
+															"source": {
+																"type": "DelimitedTextSource",
+																"additionalColumns": [
+																	{
+																		"name": "updated_at",
+																		"value": {
+																			"value": "@utcnow()",
+																			"type": "Expression"
+																		}
+																	}
+																],
+																"storeSettings": {
+																	"type": "AzureBlobFSReadSettings",
+																	"recursive": true,
+																	"wildcardFileName": "*.csv",
+																	"enablePartitionDiscovery": false
+																},
+																"formatSettings": {
+																	"type": "DelimitedTextReadSettings"
+																}
+															},
+															"sink": {
+																"type": "ParquetSink",
+																"storeSettings": {
+																	"type": "AzureBlobFSWriteSettings",
+																	"copyBehavior": "PreserveHierarchy"
+																},
+																"formatSettings": {
+																	"type": "ParquetWriteSettings"
+																}
+															},
+															"enableStaging": false,
+															"translator": {
+																"type": "TabularTranslator",
+																"typeConversion": true,
+																"typeConversionSettings": {
+																	"allowDataTruncation": true,
+																	"treatBooleanAsNumber": false
+																}
+															}
+														},
+														"inputs": [
+															{
+																"referenceName": "DS_Landing_CSV",
+																"type": "DatasetReference",
+																"parameters": {
+																	"pFolderName": "@item()"
+																}
+															}
+														],
+														"outputs": [
+															{
+																"referenceName": "DS_Bronze_Parquet",
+																"type": "DatasetReference",
+																"parameters": {
+																	"pFolderName": {
+																		"value": "@concat(\nitem(),\n'/ingest_date=',\nif(\nempty(pipeline().parameters.ingestDate),\nformatDateTime(utcNow(),'yyyy-MM-dd'),\npipeline().parameters.ingestDate\n)\n)",
+																		"type": "Expression"
+																	}
+																}
+															}
+														]
 													}
-												}
-											],
-											"storeSettings": {
-												"type": "AzureBlobFSReadSettings",
-												"recursive": true,
-												"wildcardFileName": "*.csv",
-												"enablePartitionDiscovery": false
+												]
 											},
-											"formatSettings": {
-												"type": "DelimitedTextReadSettings"
-											}
-										},
-										"sink": {
-											"type": "ParquetSink",
-											"storeSettings": {
-												"type": "AzureBlobFSWriteSettings",
-												"copyBehavior": "PreserveHierarchy"
-											},
-											"formatSettings": {
-												"type": "ParquetWriteSettings"
-											}
-										},
-										"enableStaging": false,
-										"translator": {
-											"type": "TabularTranslator",
-											"typeConversion": true,
-											"typeConversionSettings": {
-												"allowDataTruncation": true,
-												"treatBooleanAsNumber": false
-											}
-										}
-									},
-									"inputs": [
-										{
-											"referenceName": "DS_Landing_CSV",
-											"type": "DatasetReference",
-											"parameters": {
-												"pFolderName": "@item()"
-											}
-										}
-									],
-									"outputs": [
-										{
-											"referenceName": "DS_Bronze_Parquet",
-											"type": "DatasetReference",
-											"parameters": {
-												"pFolderName": {
-													"value": "@concat(\nitem(),\n'/ingest_date=',\nif(\nempty(pipeline().parameters.ingestDate),\nformatDateTime(utcNow(),'yyyy-MM-dd'),\npipeline().parameters.ingestDate\n)\n)",
-													"type": "Expression"
-												}
-											}
-										}
-									]
-								},
-								{
-									"name": "json",
-									"type": "Copy",
-									"dependsOn": [],
-									"policy": {
-										"timeout": "0.12:00:00",
-										"retry": 2,
-										"retryIntervalInSeconds": 30,
-										"secureOutput": false,
-										"secureInput": false
-									},
-									"userProperties": [],
-									"typeProperties": {
-										"source": {
-											"type": "JsonSource",
-											"additionalColumns": [
-												{
-													"name": "updated_at",
-													"value": {
-														"value": "@utcnow()",
-														"type": "Expression"
+											{
+												"value": "json",
+												"activities": [
+													{
+														"name": "json",
+														"type": "Copy",
+														"dependsOn": [],
+														"policy": {
+															"timeout": "0.12:00:00",
+															"retry": 2,
+															"retryIntervalInSeconds": 30,
+															"secureOutput": false,
+															"secureInput": false
+														},
+														"userProperties": [],
+														"typeProperties": {
+															"source": {
+																"type": "JsonSource",
+																"additionalColumns": [
+																	{
+																		"name": "updated_at",
+																		"value": {
+																			"value": "@utcnow()",
+																			"type": "Expression"
+																		}
+																	}
+																],
+																"storeSettings": {
+																	"type": "AzureBlobFSReadSettings",
+																	"recursive": true,
+																	"wildcardFileName": "*.json",
+																	"enablePartitionDiscovery": false
+																},
+																"formatSettings": {
+																	"type": "JsonReadSettings"
+																}
+															},
+															"sink": {
+																"type": "ParquetSink",
+																"storeSettings": {
+																	"type": "AzureBlobFSWriteSettings",
+																	"copyBehavior": "PreserveHierarchy"
+																},
+																"formatSettings": {
+																	"type": "ParquetWriteSettings"
+																}
+															},
+															"enableStaging": false,
+															"translator": {
+																"type": "TabularTranslator",
+																"mappings": [
+																	{
+																		"source": {
+																			"path": "$['resourceType']"
+																		},
+																		"sink": {
+																			"name": "resourceType",
+																			"type": "String"
+																		}
+																	},
+																	{
+																		"source": {
+																			"path": "$['type']"
+																		},
+																		"sink": {
+																			"name": "type",
+																			"type": "String"
+																		}
+																	},
+																	{
+																		"source": {
+																			"path": "$['entry']"
+																		},
+																		"sink": {
+																			"name": "entry",
+																			"type": "String"
+																		}
+																	},
+																	{
+																		"source": {
+																			"path": "$['updated_at']"
+																		},
+																		"sink": {
+																			"name": "updated_at",
+																			"type": "String"
+																		}
+																	}
+																],
+																"mapComplexValuesToString": true
+															}
+														},
+														"inputs": [
+															{
+																"referenceName": "DS_Landing_JSON",
+																"type": "DatasetReference",
+																"parameters": {
+																	"pFolderName": {
+																		"value": "@item()",
+																		"type": "Expression"
+																	}
+																}
+															}
+														],
+														"outputs": [
+															{
+																"referenceName": "DS_Bronze_Parquet",
+																"type": "DatasetReference",
+																"parameters": {
+																	"pFolderName": {
+																		"value": "@concat(\nitem(),\n'/ingest_date=',\nif(\nempty(pipeline().parameters.ingestDate),\nformatDateTime(utcNow(),'yyyy-MM-dd'),\npipeline().parameters.ingestDate\n)\n)",
+																		"type": "Expression"
+																	}
+																}
+															}
+														]
 													}
-												}
-											],
-											"storeSettings": {
-												"type": "AzureBlobFSReadSettings",
-												"recursive": true,
-												"wildcardFileName": "*.json",
-												"enablePartitionDiscovery": false
-											},
-											"formatSettings": {
-												"type": "JsonReadSettings"
+												]
 											}
-										},
-										"sink": {
-											"type": "ParquetSink",
-											"storeSettings": {
-												"type": "AzureBlobFSWriteSettings",
-												"copyBehavior": "PreserveHierarchy"
-											},
-											"formatSettings": {
-												"type": "ParquetWriteSettings"
-											}
-										},
-										"enableStaging": false
-									},
-									"inputs": [
-										{
-											"referenceName": "DS_Landing_JSON",
-											"type": "DatasetReference",
-											"parameters": {
-												"pFolderName": {
-													"value": "@item()",
-													"type": "Expression"
+										],
+										"defaultActivities": [
+											{
+												"name": "unsupported source",
+												"type": "Fail",
+												"dependsOn": [],
+												"userProperties": [],
+												"typeProperties": {
+													"message": {
+														"value": "@concat('No file format configured for source: ',item())",
+														"type": "Expression"
+													},
+													"errorCode": "UNSUPPORTED_SOURCE"
 												}
 											}
-										}
-									],
-									"outputs": [
-										{
-											"referenceName": "DS_Bronze_Parquet",
-											"type": "DatasetReference",
-											"parameters": {
-												"pFolderName": {
-													"value": "@concat(\nitem(),\n'/ingest_date=',\nif(\nempty(pipeline().parameters.ingestDate),\nformatDateTime(utcNow(),'yyyy-MM-dd'),\npipeline().parameters.ingestDate\n)\n)",
-													"type": "Expression"
-												}
-											}
-										}
-									]
+										]
+									}
 								}
 							]
 						}
@@ -347,8 +428,6 @@
 					{
 						"name": "bronze to silver",
 						"type": "ExecutePipeline",
-						"state": "Inactive",
-						"onInactiveMarkAs": "Succeeded",
 						"dependsOn": [
 							{
 								"activity": "landing to bronze",
@@ -393,7 +472,8 @@
 						"defaultValue": [
 							"ehr_csv",
 							"claims",
-							"reference"
+							"reference",
+							"ehr_fhir"
 						]
 					},
 					"ingestDate": {
@@ -410,6 +490,37 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/PL_landing_to_bronze')]",
 				"[concat(variables('factoryId'), '/pipelines/PL_bronze_to_silver')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/DS_Bronze_FHIR_Binary')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "LS_ADLS_Healthcare",
+					"type": "LinkedServiceReference"
+				},
+				"parameters": {
+					"pFolderName": {
+						"type": "string"
+					}
+				},
+				"annotations": [],
+				"type": "Binary",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"folderPath": {
+							"value": "@dataset().pFolderName",
+							"type": "Expression"
+						},
+						"fileSystem": "bronze"
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/LS_ADLS_Healthcare')]"
 			]
 		},
 		{
@@ -607,6 +718,37 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/DS_Landing_FHIR_Binary')]",
+			"type": "Microsoft.DataFactory/factories/datasets",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"linkedServiceName": {
+					"referenceName": "LS_ADLS_Healthcare",
+					"type": "LinkedServiceReference"
+				},
+				"parameters": {
+					"pFolderName": {
+						"type": "string"
+					}
+				},
+				"annotations": [],
+				"type": "Binary",
+				"typeProperties": {
+					"location": {
+						"type": "AzureBlobFSLocation",
+						"folderPath": {
+							"value": "@dataset().pFolderName",
+							"type": "Expression"
+						},
+						"fileSystem": "landing"
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/LS_ADLS_Healthcare')]"
+			]
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/DS_Landing_JSON')]",
 			"type": "Microsoft.DataFactory/factories/datasets",
 			"apiVersion": "2018-06-01",
@@ -632,283 +774,7 @@
 						"fileSystem": "landing"
 					}
 				},
-				"schema": {
-					"type": "object",
-					"properties": {
-						"resourceType": {
-							"type": "string"
-						},
-						"type": {
-							"type": "string"
-						},
-						"entry": {
-							"type": "array",
-							"items": {
-								"type": "object",
-								"properties": {
-									"fullUrl": {
-										"type": "string"
-									},
-									"resource": {
-										"type": "object",
-										"properties": {
-											"resourceType": {
-												"type": "string"
-											},
-											"id": {
-												"type": "string"
-											},
-											"meta": {
-												"type": "object",
-												"properties": {
-													"profile": {
-														"type": "array",
-														"items": {
-															"type": "string"
-														}
-													}
-												}
-											},
-											"text": {
-												"type": "object",
-												"properties": {
-													"status": {
-														"type": "string"
-													},
-													"div": {
-														"type": "string"
-													}
-												}
-											},
-											"extension": {
-												"type": "array",
-												"items": {
-													"type": "object",
-													"properties": {
-														"url": {
-															"type": "string"
-														},
-														"extension": {
-															"type": "array",
-															"items": {
-																"type": "object",
-																"properties": {
-																	"url": {
-																		"type": "string"
-																	},
-																	"valueCoding": {
-																		"type": "object",
-																		"properties": {
-																			"system": {
-																				"type": "string"
-																			},
-																			"code": {
-																				"type": "string"
-																			},
-																			"display": {
-																				"type": "string"
-																			}
-																		}
-																	}
-																}
-															}
-														}
-													}
-												}
-											},
-											"identifier": {
-												"type": "array",
-												"items": {
-													"type": "object",
-													"properties": {
-														"system": {
-															"type": "string"
-														},
-														"value": {
-															"type": "string"
-														}
-													}
-												}
-											},
-											"name": {
-												"type": "array",
-												"items": {
-													"type": "object",
-													"properties": {
-														"use": {
-															"type": "string"
-														},
-														"family": {
-															"type": "string"
-														},
-														"given": {
-															"type": "array",
-															"items": {
-																"type": "string"
-															}
-														},
-														"prefix": {
-															"type": "array",
-															"items": {
-																"type": "string"
-															}
-														}
-													}
-												}
-											},
-											"telecom": {
-												"type": "array",
-												"items": {
-													"type": "object",
-													"properties": {
-														"system": {
-															"type": "string"
-														},
-														"value": {
-															"type": "string"
-														},
-														"use": {
-															"type": "string"
-														}
-													}
-												}
-											},
-											"gender": {
-												"type": "string"
-											},
-											"birthDate": {
-												"type": "string"
-											},
-											"address": {
-												"type": "array",
-												"items": {
-													"type": "object",
-													"properties": {
-														"extension": {
-															"type": "array",
-															"items": {
-																"type": "object",
-																"properties": {
-																	"url": {
-																		"type": "string"
-																	},
-																	"extension": {
-																		"type": "array",
-																		"items": {
-																			"type": "object",
-																			"properties": {
-																				"url": {
-																					"type": "string"
-																				},
-																				"valueDecimal": {
-																					"type": "number"
-																				}
-																			}
-																		}
-																	}
-																}
-															}
-														},
-														"line": {
-															"type": "array",
-															"items": {
-																"type": "string"
-															}
-														},
-														"city": {
-															"type": "string"
-														},
-														"state": {
-															"type": "string"
-														},
-														"postalCode": {
-															"type": "string"
-														},
-														"country": {
-															"type": "string"
-														}
-													}
-												}
-											},
-											"maritalStatus": {
-												"type": "object",
-												"properties": {
-													"coding": {
-														"type": "array",
-														"items": {
-															"type": "object",
-															"properties": {
-																"system": {
-																	"type": "string"
-																},
-																"code": {
-																	"type": "string"
-																},
-																"display": {
-																	"type": "string"
-																}
-															}
-														}
-													},
-													"text": {
-														"type": "string"
-													}
-												}
-											},
-											"multipleBirthBoolean": {
-												"type": "boolean"
-											},
-											"communication": {
-												"type": "array",
-												"items": {
-													"type": "object",
-													"properties": {
-														"language": {
-															"type": "object",
-															"properties": {
-																"coding": {
-																	"type": "array",
-																	"items": {
-																		"type": "object",
-																		"properties": {
-																			"system": {
-																				"type": "string"
-																			},
-																			"code": {
-																				"type": "string"
-																			},
-																			"display": {
-																				"type": "string"
-																			}
-																		}
-																	}
-																},
-																"text": {
-																	"type": "string"
-																}
-															}
-														}
-													}
-												}
-											}
-										}
-									},
-									"request": {
-										"type": "object",
-										"properties": {
-											"method": {
-												"type": "string"
-											},
-											"url": {
-												"type": "string"
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
+				"schema": {}
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/linkedServices/LS_ADLS_Healthcare')]"
