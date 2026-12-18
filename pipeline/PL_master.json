@@ -88,6 +88,43 @@
 						}
 					}
 				}
+			},
+			{
+				"name": "silver to gold",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "bronze to silver",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_silver_to_gold",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"ingestDate": {
+							"value": "@variables('effectiveIngestDate')",
+							"type": "Expression"
+						},
+						"batchId": {
+							"value": "@pipeline().RunId",
+							"type": "Expression"
+						},
+						"databricksJobId": {
+							"value": "@pipeline().parameters.goldDatabricksJobId",
+							"type": "Expression"
+						}
+					}
+				}
 			}
 		],
 		"parameters": {
@@ -102,6 +139,10 @@
 			},
 			"ingestDate": {
 				"type": "string"
+			},
+			"goldDatabricksJobId": {
+				"type": "string",
+				"defaultValue": ""
 			}
 		},
 		"variables": {

@@ -1,0 +1,52 @@
+{
+  "name": "PL_silver_to_gold",
+  "properties": {
+    "activities": [
+      {
+        "name": "Run silver to gold job",
+        "type": "DatabricksJob",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "linkedServiceName": {
+          "referenceName": "LS_DBX_Healthcare",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "jobId": {
+            "value": "@pipeline().parameters.databricksJobId",
+            "type": "Expression"
+          },
+          "jobParameters": {
+            "ingest_date": {
+              "value": "@pipeline().parameters.ingestDate",
+              "type": "Expression"
+            },
+            "batch_id": {
+              "value": "@pipeline().parameters.batchId",
+              "type": "Expression"
+            }
+          }
+        }
+      }
+    ],
+    "annotations": [],
+    "parameters": {
+      "ingestDate": {
+        "type": "string"
+      },
+      "batchId": {
+        "type": "string"
+      },
+      "databricksJobId": {
+        "type": "string"
+      }
+    }
+  }
+}
