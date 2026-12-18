@@ -142,7 +142,7 @@
 			},
 			"goldDatabricksJobId": {
 				"type": "string",
-				"defaultValue": ""
+				"defaultValue": "1083297474836589"
 			}
 		},
 		"variables": {
