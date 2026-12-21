@@ -21,8 +21,8 @@
                   {
                     "value": "FHIR patients are separate from CSV patients; resources may have multiple coding entries.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "16px",
+                      "fontFamily": "Trebuchet MS",
+                      "fontSize": "15px",
                       "color": "#44694D",
                       "fontWeight": "normal"
                     }

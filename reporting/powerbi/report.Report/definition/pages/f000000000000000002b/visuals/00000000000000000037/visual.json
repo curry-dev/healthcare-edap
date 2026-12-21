@@ -21,8 +21,8 @@
                   {
                     "value": "Population counts represent the CSV patient dimension. Birth year is displayed instead of approximate age.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "16px",
+                      "fontFamily": "Trebuchet MS",
+                      "fontSize": "15px",
                       "color": "#44694D",
                       "fontWeight": "normal"
                     }

@@ -21,8 +21,8 @@
                   {
                     "value": "Outstanding balances are not payments; payer grouping on claims uses the active primary-payer relationship.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "16px",
+                      "fontFamily": "Trebuchet MS",
+                      "fontSize": "15px",
                       "color": "#44694D",
                       "fontWeight": "normal"
                     }

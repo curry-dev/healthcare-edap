@@ -3,10 +3,10 @@
   "name": "00000000000000000001",
   "position": {
     "x": 36,
-    "y": 28,
+    "y": 20,
     "z": 0,
     "width": 950,
-    "height": 88,
+    "height": 104,
     "tabOrder": 0
   },
   "visual": {
@@ -21,9 +21,9 @@
                   {
                     "value": "Executive Overview",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "36px",
-                      "color": "#163E28",
+                      "fontFamily": "Trebuchet MS",
+                      "fontSize": "42px",
+                      "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   }
@@ -35,9 +35,9 @@
                   {
                     "value": "Healthcare utilization and financial performance",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
+                      "fontFamily": "Trebuchet MS",
                       "fontSize": "19px",
-                      "color": "#44694D",
+                      "color": "#E1F3D9",
                       "fontWeight": "normal"
                     }
                   }
@@ -65,7 +65,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D6EBC0'"
+                      "Value": "'#24543B'"
                     }
                   }
                 }
@@ -96,7 +96,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#B5D0A1'"
+                      "Value": "'#24543B'"
                     }
                   }
                 }
@@ -105,7 +105,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "28D"
                 }
               }
             }
@@ -118,28 +118,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "8D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "4D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "22D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "14D"
                 }
               }
             }

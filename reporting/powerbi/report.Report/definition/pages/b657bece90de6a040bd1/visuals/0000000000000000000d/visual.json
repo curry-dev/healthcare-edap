@@ -21,8 +21,8 @@
                   {
                     "value": "Synthetic data • Encounter costs and claim outstanding amounts are separate measures.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "16px",
+                      "fontFamily": "Trebuchet MS",
+                      "fontSize": "15px",
                       "color": "#44694D",
                       "fontWeight": "normal"
                     }

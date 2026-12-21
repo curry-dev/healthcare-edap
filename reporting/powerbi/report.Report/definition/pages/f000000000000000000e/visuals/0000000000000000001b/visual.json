@@ -21,8 +21,8 @@
                   {
                     "value": "Readmission candidates are exploratory (prior inpatient discharge within 30 days), not a validated clinical quality rate.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "16px",
+                      "fontFamily": "Trebuchet MS",
+                      "fontSize": "15px",
                       "color": "#44694D",
                       "fontWeight": "normal"
                     }

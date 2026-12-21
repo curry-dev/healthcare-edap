@@ -33,18 +33,18 @@
   "disabledText": "#71856E",
   "textClasses": {
     "callout": {
-      "fontSize": 34,
-      "fontFace": "Segoe UI Semibold",
+      "fontSize": 42,
+      "fontFace": "Trebuchet MS",
       "color": "#163E28"
     },
     "title": {
-      "fontSize": 18,
-      "fontFace": "Segoe UI Semibold",
+      "fontSize": 20,
+      "fontFace": "Trebuchet MS",
       "color": "#24543B"
     },
     "header": {
-      "fontSize": 12,
-      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "fontFace": "Trebuchet MS",
       "color": "#24543B"
     },
     "label": {
@@ -75,7 +75,7 @@
                 "color": "#B5D0A1"
               }
             },
-            "radius": 12,
+            "radius": 26,
             "width": 1
           }
         ],
@@ -86,9 +86,15 @@
                 "color": "#24543B"
               }
             },
-            "fontSize": 18,
-            "fontFamily": "Segoe UI Semibold",
-            "bold": true
+            "fontSize": 20,
+            "fontFamily": "Trebuchet MS",
+            "bold": true,
+            "background": {
+              "solid": {
+                "color": "#E8F3D9"
+              }
+            },
+            "alignment": "left"
           }
         ],
         "subTitle": [
@@ -107,7 +113,9 @@
               "solid": {
                 "color": "#E5EEDF"
               }
-            }
+            },
+            "fontFamily": "Segoe UI",
+            "fontSize": 11
           }
         ],
         "valueAxis": [
@@ -121,7 +129,9 @@
               "solid": {
                 "color": "#E5EEDF"
               }
-            }
+            },
+            "fontFamily": "Segoe UI",
+            "fontSize": 11
           }
         ]
       }
@@ -162,9 +172,10 @@
                 "color": "#163E28"
               }
             },
-            "fontFamily": "Segoe UI Semibold",
-            "fontSize": 34,
-            "bold": true
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 42,
+            "bold": true,
+            "horizontalAlignment": "center"
           }
         ],
         "label": [
@@ -175,8 +186,12 @@
                 "color": "#24543B"
               }
             },
-            "fontSize": 14,
-            "fontFamily": "Segoe UI Semibold"
+            "fontSize": 16,
+            "fontFamily": "Trebuchet MS",
+            "bold": true,
+            "horizontalAlignment": "center",
+            "matchValueAlignment": false,
+            "position": "aboveValue"
           }
         ],
         "outline": [
@@ -188,7 +203,22 @@
         "shapeCustomRectangle": [
           {
             "tileShape": "rectangleRoundedByPixel",
-            "rectangleRoundedCurve": 12
+            "rectangleRoundedCurve": 28,
+            "rectangleRoundedCurveCustomStyle": false
+          }
+        ],
+        "accentBar": [
+          {
+            "$id": "default",
+            "show": true,
+            "position": "Left",
+            "width": 7,
+            "color": {
+              "solid": {
+                "color": "#84B65C"
+              }
+            },
+            "transparency": 0
           }
         ]
       }
@@ -306,6 +336,103 @@
             "outlineColor": {
               "solid": {
                 "color": "#B5D0A1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "lineChartType": "smooth",
+            "interpolationSmooth": "monotoneX",
+            "strokeWidth": 3,
+            "strokeLineJoin": "round",
+            "showMarker": true,
+            "showMarkerByDefault": true,
+            "markerShape": "circle",
+            "markerSize": 5
+          }
+        ]
+      }
+    },
+    "clusteredBarChart": {
+      "*": {
+        "categoryAxis": [
+          {
+            "innerPadding": 38,
+            "outerPadding": 16,
+            "fontFamily": "Segoe UI",
+            "fontSize": 11
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontFamily": "Segoe UI",
+            "fontSize": 11
+          }
+        ],
+        "labels": [
+          {
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 12,
+            "bold": true
+          }
+        ]
+      }
+    },
+    "clusteredColumnChart": {
+      "*": {
+        "categoryAxis": [
+          {
+            "innerPadding": 38,
+            "outerPadding": 16,
+            "fontFamily": "Segoe UI",
+            "fontSize": 11
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontFamily": "Segoe UI",
+            "fontSize": 11
+          }
+        ],
+        "labels": [
+          {
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 12,
+            "bold": true
+          }
+        ]
+      }
+    },
+    "donutChart": {
+      "*": {
+        "slices": [
+          {
+            "innerRadiusRatio": 65
+          }
+        ],
+        "legend": [
+          {
+            "show": true,
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 12,
+            "position": "Right",
+            "showTitle": false
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "fontFamily": "Trebuchet MS",
+            "fontSize": 12,
+            "bold": true,
+            "color": {
+              "solid": {
+                "color": "#163E28"
               }
             }
           }
