@@ -196,3 +196,28 @@ It is not a formal CMS quality measure.
 Close Desktop before pulling, reopen `reporting/powerbi/report.pbip`, and refresh
 in Desktop. Check the new page's headline cards and select a payer to verify all
 charts, table, and cards filter. Clear the slicer to return to the reconciled totals.
+
+## Stakeholder report design: Midnight & Amber
+
+The PBIP uses a custom navy/slate theme with turquoise, amber and tangerine
+accents. It uses Nunito where available; install the Nunito font on Windows
+if Power BI falls back to its default font. Report pages deliberately omit
+training/assignment footnotes; metric definitions and data provenance remain
+in this documentation and the Gold-layer docs. The source dataset is synthetic.
+
+The report registers the certified AppSource edition of Deneb using its public
+visual GUID. Thirteen compact category charts use Vega-Lite rounded-end bars.
+Deneb is obtained by Power BI from AppSource; if blocked by tenant policy or
+unavailable, enable the certified visual through **Get more visuals** in Desktop
+and reopen the project. See https://deneb.guide/docs/pbir-guide for the integration.
+The high-cardinality diagnosis code, procedure code, organization and coding
+system charts, as well as the birth-year column chart, remain native to retain
+scrolling and avoid truncating categories. Visual interactions into Deneb are
+explicit data filters; selections are enabled with a dimming cue for unmatched
+rows. No model calculations or source files are changed by this theme.
+
+After opening the PBIP in Desktop, validate that each Deneb chart renders and that
+payer selection on Readmissions & Quality updates all page visuals (clear it to
+recover 853 index stays and 12.7% readmission rate). Click a rounded bar to test
+cross-filtering, and check that the Nunito font is available. The Vega-Lite and
+PBIR definitions have been checked statically, not rendered inside Desktop.

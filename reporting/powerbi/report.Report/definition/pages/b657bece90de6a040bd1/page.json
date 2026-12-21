@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#FAFAF0'"
+                    "Value": "'#141B2D'"
                   }
                 }
               }
@@ -30,5 +30,97 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "0000000000000000000a",
+      "target": "0000000000000000000c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000002",
+      "target": "0000000000000000000c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000003",
+      "target": "0000000000000000000c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0000000000000000000b",
+      "target": "0000000000000000000c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000004",
+      "target": "0000000000000000000c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000009",
+      "target": "0000000000000000000c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0000000000000000000c",
+      "target": "0000000000000000000a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000002",
+      "target": "0000000000000000000a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000003",
+      "target": "0000000000000000000a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0000000000000000000b",
+      "target": "0000000000000000000a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000004",
+      "target": "0000000000000000000a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000009",
+      "target": "0000000000000000000a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0000000000000000000c",
+      "target": "0000000000000000000b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0000000000000000000a",
+      "target": "0000000000000000000b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000002",
+      "target": "0000000000000000000b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000003",
+      "target": "0000000000000000000b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000004",
+      "target": "0000000000000000000b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000009",
+      "target": "0000000000000000000b",
+      "type": "DataFilter"
+    }
+  ]
 }

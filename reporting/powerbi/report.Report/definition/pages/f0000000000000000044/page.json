@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#FAFAF0'"
+                    "Value": "'#141B2D'"
                   }
                 }
               }
@@ -30,5 +30,47 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "00000000000000000046",
+      "target": "0000000000000000004c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0000000000000000004b",
+      "target": "0000000000000000004c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0000000000000000004e",
+      "target": "0000000000000000004c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0000000000000000004d",
+      "target": "0000000000000000004c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "00000000000000000046",
+      "target": "0000000000000000004e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0000000000000000004b",
+      "target": "0000000000000000004e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0000000000000000004c",
+      "target": "0000000000000000004e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0000000000000000004d",
+      "target": "0000000000000000004e",
+      "type": "DataFilter"
+    }
+  ]
 }

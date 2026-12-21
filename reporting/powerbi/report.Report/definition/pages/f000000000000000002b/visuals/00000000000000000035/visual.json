@@ -3,17 +3,17 @@
   "name": "00000000000000000035",
   "position": {
     "x": 658,
-    "y": 685,
+    "y": 662,
     "z": 9000,
     "width": 602,
-    "height": 340,
+    "height": 382,
     "tabOrder": 9000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
     "query": {
       "queryState": {
-        "Category": {
+        "dataset": {
           "projections": [
             {
               "field": {
@@ -27,12 +27,9 @@
                 }
               },
               "queryRef": "dim_patient.ethnicity",
-              "nativeQueryRef": "Ethnicity"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+              "nativeQueryRef": "Ethnicity",
+              "displayName": "Ethnicity"
+            },
             {
               "field": {
                 "Measure": {
@@ -45,7 +42,8 @@
                 }
               },
               "queryRef": "dim_patient.Total Patients",
-              "nativeQueryRef": "Total Patients"
+              "nativeQueryRef": "Total Patients",
+              "displayName": "Total Patients"
             }
           ]
         }
@@ -87,19 +85,12 @@
                 }
               }
             },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
             "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#24543B'"
+                      "Value": "'#EFF3FA'"
                     }
                   }
                 }
@@ -108,14 +99,21 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Trebuchet MS'"
+                  "Value": "'Nunito'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -124,7 +122,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E8F3D9'"
+                      "Value": "'#232D3F'"
                     }
                   }
                 }
@@ -155,7 +153,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#232D3F'"
                     }
                   }
                 }
@@ -186,7 +184,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#B5D0A1'"
+                      "Value": "'#39485E'"
                     }
                   }
                 }
@@ -195,7 +193,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "14D"
                 }
               }
             }
@@ -205,31 +203,31 @@
       "padding": [
         {
           "properties": {
-            "top": {
-              "expr": {
-                "Literal": {
-                  "Value": "14D"
-                }
-              }
-            },
-            "bottom": {
-              "expr": {
-                "Literal": {
-                  "Value": "14D"
-                }
-              }
-            },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "16D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "16D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }
@@ -252,104 +250,62 @@
     },
     "drillFilterOtherVisuals": true,
     "objects": {
-      "dataPoint": [
+      "vega": [
         {
           "properties": {
-            "defaultColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#84B65C'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "innerPadding": {
+            "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "38D"
+                  "Value": "'{\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\",\"resize\":true},\"padding\":{\"left\":8,\"right\":58,\"top\":7,\"bottom\":7},\"encoding\":{\"y\":{\"field\":\"Ethnicity\",\"type\":\"nominal\",\"sort\":{\"field\":\"Total Patients\",\"order\":\"descending\"},\"axis\":{\"title\":null,\"labelLimit\":190,\"labelPadding\":8,\"domain\":false,\"ticks\":false,\"grid\":false}},\"x\":{\"field\":\"Total Patients\",\"type\":\"quantitative\",\"scale\":{\"zero\":true,\"nice\":true},\"axis\":{\"title\":null,\"format\":\"~s\",\"grid\":true,\"domain\":false,\"ticks\":false,\"tickCount\":5}},\"opacity\":{\"condition\":{\"test\":{\"field\":\"__selected__\",\"equal\":\"off\"},\"value\":0.28},\"value\":1},\"tooltip\":[{\"field\":\"Ethnicity\",\"type\":\"nominal\",\"title\":\"Ethnicity\"},{\"field\":\"Total Patients\",\"type\":\"quantitative\",\"title\":\"Total Patients\",\"format\":\",.0f\"}]},\"layer\":[{\"mark\":{\"type\":\"bar\",\"height\":19,\"cornerRadiusEnd\":7,\"color\":\"#25A5BA\",\"tooltip\":true}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"middle\",\"dx\":6,\"font\":\"Nunito, Segoe UI, sans-serif\",\"fontSize\":12,\"color\":\"#EFF3FA\"},\"encoding\":{\"text\":{\"field\":\"Total Patients\",\"type\":\"quantitative\",\"format\":\"~s\"}}}],\"config\":{\"background\":\"transparent\",\"view\":{\"stroke\":null},\"font\":\"Nunito, Segoe UI, sans-serif\",\"axis\":{\"labelFont\":\"Nunito, Segoe UI, sans-serif\",\"labelFontSize\":12,\"labelColor\":\"#B6C2D2\",\"gridColor\":\"#435069\",\"gridDash\":[2,4],\"gridOpacity\":0.62,\"titleFont\":\"Nunito, Segoe UI, sans-serif\",\"titleColor\":\"#EFF3FA\"},\"text\":{\"font\":\"Nunito, Segoe UI, sans-serif\"}}}'"
                 }
               }
             },
-            "outerPadding": {
+            "jsonConfig": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "'{}'"
                 }
               }
             },
-            "fontFamily": {
+            "provider": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'vegaLite'"
                 }
               }
             },
-            "fontSize": {
+            "renderMode": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "'svg'"
                 }
               }
             },
-            "labelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#44694D'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "fontFamily": {
+            "enableSelection": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "true"
                 }
               }
             },
-            "fontSize": {
+            "selectionMode": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "'simple'"
                 }
               }
             },
-            "labelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#44694D'"
-                    }
-                  }
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },
-            "gridlineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E5EEDF'"
-                    }
-                  }
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

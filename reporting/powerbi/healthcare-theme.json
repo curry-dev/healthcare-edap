@@ -1,56 +1,54 @@
 {
-  "name": "Matcha & Pistachio",
+  "name": "Midnight & Amber",
   "dataColors": [
-    "#287B44",
-    "#84B65C",
-    "#368C75",
-    "#A2CA48",
-    "#24543B",
-    "#668A3C",
-    "#5AAE77",
-    "#B4D878",
-    "#41794E",
-    "#789B64",
-    "#2E695B",
-    "#96AF3E"
+    "#25A5BA",
+    "#F4C947",
+    "#F4A34D",
+    "#7AA9E2",
+    "#A9B8DE",
+    "#F9D995",
+    "#6BC8D9",
+    "#F1B976",
+    "#93B1E3",
+    "#B5CEDD"
   ],
-  "background": "#FFFFFF",
-  "foreground": "#163E28",
-  "foregroundNeutralSecondary": "#44694D",
-  "foregroundNeutralTertiary": "#687F64",
-  "foregroundNeutralLight": "#A1B39B",
-  "backgroundLight": "#E1F3D9",
-  "backgroundNeutral": "#DCEBD5",
-  "backgroundDark": "#B5D0A1",
-  "tableAccent": "#287B44",
-  "good": "#287B44",
-  "neutral": "#668A3C",
-  "bad": "#8D642D",
-  "maximum": "#287B44",
-  "center": "#84B65C",
-  "minimum": "#C8E6A9",
-  "shapeStroke": "#B5D0A1",
-  "disabledText": "#71856E",
+  "background": "#232D3F",
+  "foreground": "#EFF3FA",
+  "foregroundNeutralSecondary": "#B6C2D2",
+  "foregroundNeutralTertiary": "#A2AFC2",
+  "foregroundNeutralLight": "#D4DEEA",
+  "backgroundLight": "#29364A",
+  "backgroundNeutral": "#1E2839",
+  "backgroundDark": "#141B2D",
+  "tableAccent": "#F4C947",
+  "good": "#25A5BA",
+  "neutral": "#F4C947",
+  "bad": "#F4A34D",
+  "maximum": "#25A5BA",
+  "center": "#F4C947",
+  "minimum": "#F4A34D",
+  "shapeStroke": "#39485E",
+  "disabledText": "#8594A9",
   "textClasses": {
     "callout": {
-      "fontSize": 42,
-      "fontFace": "Trebuchet MS",
-      "color": "#163E28"
+      "fontSize": 30,
+      "fontFace": "Nunito",
+      "color": "#EFF3FA"
     },
     "title": {
-      "fontSize": 20,
-      "fontFace": "Trebuchet MS",
-      "color": "#24543B"
+      "fontSize": 16,
+      "fontFace": "Nunito",
+      "color": "#EFF3FA"
     },
     "header": {
-      "fontSize": 14,
-      "fontFace": "Trebuchet MS",
-      "color": "#24543B"
+      "fontSize": 12,
+      "fontFace": "Nunito",
+      "color": "#D4DEEA"
     },
     "label": {
-      "fontSize": 11,
-      "fontFace": "Segoe UI",
-      "color": "#44694D"
+      "fontSize": 10.5,
+      "fontFace": "Nunito",
+      "color": "#B6C2D2"
     }
   },
   "visualStyles": {
@@ -61,7 +59,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#232D3F"
               }
             },
             "transparency": 0
@@ -72,10 +70,10 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#B5D0A1"
+                "color": "#39485E"
               }
             },
-            "radius": 26,
+            "radius": 14,
             "width": 1
           }
         ],
@@ -83,17 +81,12 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#24543B"
+                "color": "#EFF3FA"
               }
             },
-            "fontSize": 20,
-            "fontFamily": "Trebuchet MS",
-            "bold": true,
-            "background": {
-              "solid": {
-                "color": "#E8F3D9"
-              }
-            },
+            "fontSize": 16,
+            "fontFamily": "Nunito",
+            "bold": false,
             "alignment": "left"
           }
         ],
@@ -106,15 +99,15 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#44694D"
+                "color": "#B6C2D2"
               }
             },
             "gridlineColor": {
               "solid": {
-                "color": "#E5EEDF"
+                "color": "#435069"
               }
             },
-            "fontFamily": "Segoe UI",
+            "fontFamily": "Nunito",
             "fontSize": 11
           }
         ],
@@ -122,15 +115,26 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#44694D"
+                "color": "#B6C2D2"
               }
             },
             "gridlineColor": {
               "solid": {
-                "color": "#E5EEDF"
+                "color": "#435069"
               }
             },
-            "fontFamily": "Segoe UI",
+            "fontFamily": "Nunito",
+            "fontSize": 11
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#B6C2D2"
+              }
+            },
+            "fontFamily": "Nunito",
             "fontSize": 11
           }
         ]
@@ -142,7 +146,17 @@
           {
             "color": {
               "solid": {
-                "color": "#FAFAF0"
+                "color": "#141B2D"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#141B2D"
               }
             },
             "transparency": 0
@@ -158,7 +172,7 @@
             "show": true,
             "fillColor": {
               "solid": {
-                "color": "#E1F3D9"
+                "color": "#232D3F"
               }
             },
             "transparency": 0
@@ -169,12 +183,12 @@
             "$id": "default",
             "fontColor": {
               "solid": {
-                "color": "#163E28"
+                "color": "#EFF3FA"
               }
             },
-            "fontFamily": "Trebuchet MS",
-            "fontSize": 42,
-            "bold": true,
+            "fontFamily": "Nunito",
+            "fontSize": 30,
+            "bold": false,
             "horizontalAlignment": "center"
           }
         ],
@@ -183,12 +197,12 @@
             "$id": "default",
             "fontColor": {
               "solid": {
-                "color": "#24543B"
+                "color": "#D4DEEA"
               }
             },
-            "fontSize": 16,
-            "fontFamily": "Trebuchet MS",
-            "bold": true,
+            "fontSize": 13,
+            "fontFamily": "Nunito",
+            "bold": false,
             "horizontalAlignment": "center",
             "matchValueAlignment": false,
             "position": "aboveValue"
@@ -203,8 +217,7 @@
         "shapeCustomRectangle": [
           {
             "tileShape": "rectangleRoundedByPixel",
-            "rectangleRoundedCurve": 28,
-            "rectangleRoundedCurveCustomStyle": false
+            "rectangleRoundedCurve": 14
           }
         ],
         "accentBar": [
@@ -212,10 +225,10 @@
             "$id": "default",
             "show": true,
             "position": "Left",
-            "width": 7,
+            "width": 4,
             "color": {
               "solid": {
-                "color": "#84B65C"
+                "color": "#25A5BA"
               }
             },
             "transparency": 0
@@ -229,37 +242,44 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#24543B"
+                "color": "#D4DEEA"
               }
             },
-            "bold": true
+            "fontFamily": "Nunito",
+            "bold": false
           }
         ],
         "items": [
           {
             "fontColor": {
               "solid": {
-                "color": "#163E28"
+                "color": "#EFF3FA"
               }
             },
             "background": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#232D3F"
               }
-            }
+            },
+            "fontFamily": "Nunito"
           }
         ],
         "dropdown": [
           {
             "borderColor": {
               "solid": {
-                "color": "#B5D0A1"
+                "color": "#39485E"
               }
             },
             "borderRadius": 8,
             "accentBarColor": {
               "solid": {
-                "color": "#84B65C"
+                "color": "#25A5BA"
+              }
+            },
+            "iconColor": {
+              "solid": {
+                "color": "#D4DEEA"
               }
             }
           }
@@ -277,40 +297,42 @@
           {
             "backColor": {
               "solid": {
-                "color": "#C8E6A9"
+                "color": "#232D3F"
               }
             },
             "fontColor": {
               "solid": {
-                "color": "#163E28"
+                "color": "#F4C947"
               }
             },
+            "fontFamily": "Nunito",
             "bold": true,
-            "fontSize": 12
+            "fontSize": 11
           }
         ],
         "values": [
           {
             "backColorPrimary": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#232D3F"
               }
             },
             "backColorSecondary": {
               "solid": {
-                "color": "#E1F3D9"
+                "color": "#29364A"
               }
             },
             "fontColorPrimary": {
               "solid": {
-                "color": "#163E28"
+                "color": "#EFF3FA"
               }
             },
             "fontColorSecondary": {
               "solid": {
-                "color": "#163E28"
+                "color": "#EFF3FA"
               }
             },
+            "fontFamily": "Nunito",
             "fontSize": 11
           }
         ],
@@ -318,24 +340,25 @@
           {
             "backColor": {
               "solid": {
-                "color": "#D6EBC0"
+                "color": "#29364A"
               }
             },
             "fontColor": {
               "solid": {
-                "color": "#163E28"
+                "color": "#F4C947"
               }
             },
+            "fontFamily": "Nunito",
             "bold": true
           }
         ],
         "grid": [
           {
-            "rowPadding": 5,
+            "rowPadding": 6,
             "gridHorizontal": false,
             "outlineColor": {
               "solid": {
-                "color": "#B5D0A1"
+                "color": "#39485E"
               }
             }
           }
@@ -346,14 +369,11 @@
       "*": {
         "lineStyles": [
           {
-            "lineChartType": "smooth",
-            "interpolationSmooth": "monotoneX",
-            "strokeWidth": 3,
-            "strokeLineJoin": "round",
-            "showMarker": true,
-            "showMarkerByDefault": true,
-            "markerShape": "circle",
-            "markerSize": 5
+            "lineChartType": "linear",
+            "strokeWidth": 1.5,
+            "showMarker": false,
+            "showMarkerByDefault": false,
+            "strokeLineJoin": "round"
           }
         ]
       }
@@ -362,23 +382,27 @@
       "*": {
         "categoryAxis": [
           {
-            "innerPadding": 38,
-            "outerPadding": 16,
-            "fontFamily": "Segoe UI",
-            "fontSize": 11
+            "innerPadding": 55,
+            "outerPadding": 18,
+            "fontFamily": "Nunito",
+            "fontSize": 10.5
           }
         ],
         "valueAxis": [
           {
-            "fontFamily": "Segoe UI",
-            "fontSize": 11
+            "fontFamily": "Nunito",
+            "fontSize": 10.5
           }
         ],
         "labels": [
           {
-            "fontFamily": "Trebuchet MS",
-            "fontSize": 12,
-            "bold": true
+            "fontFamily": "Nunito",
+            "fontSize": 11,
+            "color": {
+              "solid": {
+                "color": "#EFF3FA"
+              }
+            }
           }
         ]
       }
@@ -387,23 +411,16 @@
       "*": {
         "categoryAxis": [
           {
-            "innerPadding": 38,
-            "outerPadding": 16,
-            "fontFamily": "Segoe UI",
-            "fontSize": 11
+            "innerPadding": 45,
+            "outerPadding": 12,
+            "fontFamily": "Nunito",
+            "fontSize": 10.5
           }
         ],
         "valueAxis": [
           {
-            "fontFamily": "Segoe UI",
-            "fontSize": 11
-          }
-        ],
-        "labels": [
-          {
-            "fontFamily": "Trebuchet MS",
-            "fontSize": 12,
-            "bold": true
+            "fontFamily": "Nunito",
+            "fontSize": 10.5
           }
         ]
       }
@@ -412,14 +429,19 @@
       "*": {
         "slices": [
           {
-            "innerRadiusRatio": 65
+            "innerRadiusRatio": 70
           }
         ],
         "legend": [
           {
             "show": true,
-            "fontFamily": "Trebuchet MS",
-            "fontSize": 12,
+            "fontFamily": "Nunito",
+            "fontSize": 11,
+            "labelColor": {
+              "solid": {
+                "color": "#D4DEEA"
+              }
+            },
             "position": "Right",
             "showTitle": false
           }
@@ -427,12 +449,11 @@
         "labels": [
           {
             "show": true,
-            "fontFamily": "Trebuchet MS",
-            "fontSize": 12,
-            "bold": true,
+            "fontFamily": "Nunito",
+            "fontSize": 11,
             "color": {
               "solid": {
-                "color": "#163E28"
+                "color": "#EFF3FA"
               }
             }
           }

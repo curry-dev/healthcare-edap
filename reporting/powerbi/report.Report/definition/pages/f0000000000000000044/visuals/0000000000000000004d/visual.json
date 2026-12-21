@@ -3,10 +3,10 @@
   "name": "0000000000000000004d",
   "position": {
     "x": 36,
-    "y": 685,
+    "y": 662,
     "z": 8000,
     "width": 1124,
-    "height": 340,
+    "height": 382,
     "tabOrder": 8000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "agg_readmission_monthly.hospital_name",
-              "nativeQueryRef": "Hospital"
+              "nativeQueryRef": "Hospital",
+              "displayName": "Hospital"
             },
             {
               "field": {
@@ -111,19 +112,12 @@
                 }
               }
             },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
             "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#24543B'"
+                      "Value": "'#EFF3FA'"
                     }
                   }
                 }
@@ -132,14 +126,21 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Trebuchet MS'"
+                  "Value": "'Nunito'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -148,7 +149,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E8F3D9'"
+                      "Value": "'#232D3F'"
                     }
                   }
                 }
@@ -179,7 +180,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#232D3F'"
                     }
                   }
                 }
@@ -210,7 +211,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#B5D0A1'"
+                      "Value": "'#39485E'"
                     }
                   }
                 }
@@ -219,7 +220,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "14D"
                 }
               }
             }
@@ -229,31 +230,31 @@
       "padding": [
         {
           "properties": {
-            "top": {
-              "expr": {
-                "Literal": {
-                  "Value": "14D"
-                }
-              }
-            },
-            "bottom": {
-              "expr": {
-                "Literal": {
-                  "Value": "14D"
-                }
-              }
-            },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "16D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "16D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }
@@ -297,7 +298,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C8E6A9'"
+                      "Value": "'#232D3F'"
                     }
                   }
                 }
@@ -308,9 +309,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163E28'"
+                      "Value": "'#F4C947'"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nunito'"
                 }
               }
             },
@@ -324,14 +332,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Trebuchet MS'"
+                  "Value": "11D"
                 }
               }
             }
@@ -346,7 +347,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#232D3F'"
                     }
                   }
                 }
@@ -357,7 +358,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E1F3D9'"
+                      "Value": "'#29364A'"
                     }
                   }
                 }
@@ -368,7 +369,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163E28'"
+                      "Value": "'#EFF3FA'"
                     }
                   }
                 }
@@ -379,23 +380,23 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163E28'"
+                      "Value": "'#EFF3FA'"
                     }
                   }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             },
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Nunito'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }
@@ -410,7 +411,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D6EBC0'"
+                      "Value": "'#29364A'"
                     }
                   }
                 }
@@ -421,9 +422,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163E28'"
+                      "Value": "'#F4C947'"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nunito'"
                 }
               }
             },
@@ -434,17 +442,10 @@
                 }
               }
             },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             }
@@ -473,7 +474,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#B5D0A1'"
+                      "Value": "'#39485E'"
                     }
                   }
                 }
