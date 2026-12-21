@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 950" role="img" aria-labelledby="title desc">
+  <title id="title">Healthcare EDAP — implemented architecture</title>
+  <desc id="desc">Synthetic files enter ADLS Landing. Data Factory orchestrates Parquet Bronze, Databricks Silver and Gold Delta, and validates the output. Power BI uses a local Gold snapshot plus a separate readmission aggregate built from the synthetic source pack. Bicep provisions infrastructure and GitHub stores source code.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#49617a"/></marker>
+    <marker id="dasharrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#8294aa"/></marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#142b44}.h{font-size:22px;font-weight:700}.s{font-size:16px;fill:#435a72}.label{font-size:15px;font-weight:700;letter-spacing:1.5px;fill:#537088}.card{stroke:#c8d6e3;stroke-width:1.4}.flow{stroke:#49617a;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.control{stroke:#8294aa;stroke-width:2;stroke-dasharray:7 6;fill:none;marker-end:url(#dasharrow)}.tiny{font-size:13px;fill:#537088}.white{fill:#fff}
+    </style>
+  </defs>
+  <rect width="1400" height="950" rx="20" fill="#f3f7fb"/>
+  <text x="42" y="52" font-size="31" font-weight="700">Healthcare Enterprise Data &amp; Analytics Platform</text>
+  <text x="42" y="80" class="s">Implemented data flow · Azure medallion architecture · local BI serving</text>
+  <rect x="42" y="104" width="1316" height="92" rx="13" fill="#e5edf8" class="card"/>
+  <text x="62" y="129" class="label">ORCHESTRATION • AZURE DATA FACTORY</text>
+  <g font-size="17" font-weight="600">
+    <rect x="63" y="144" width="221" height="34" rx="7" fill="#fff"/><text x="173" y="166" text-anchor="middle">PL_master</text>
+    <rect x="322" y="144" width="281" height="34" rx="7" fill="#fff"/><text x="462" y="166" text-anchor="middle">PL_landing_to_bronze</text>
+    <rect x="642" y="144" width="281" height="34" rx="7" fill="#fff"/><text x="782" y="166" text-anchor="middle">PL_bronze_to_silver</text>
+    <rect x="963" y="144" width="373" height="34" rx="7" fill="#fff"/><text x="1149" y="166" text-anchor="middle">PL_silver_to_gold</text>
+  </g>
+  <path class="flow" d="M284 161 H320"/><path class="flow" d="M603 161 H640"/><path class="flow" d="M923 161 H961"/>
+  <text x="42" y="226" class="label">DATA FLOW • ADLS GEN2 + DATABRICKS SERVERLESS</text>
+  <path class="control" d="M462 178 V203 H550 V244"/><path class="control" d="M782 178 V244"/><path class="control" d="M1149 178 V244"/>
+  <rect x="42" y="246" width="282" height="229" rx="14" fill="#fff" class="card"/>
+  <rect x="42" y="246" width="282" height="47" rx="12" fill="#dce9f5"/>
+  <text x="62" y="276" class="h">Landing</text>
+  <text x="62" y="320" class="s">Synthetic source files</text>
+  <text x="62" y="350" class="s">EHR CSV • FHIR JSON</text>
+  <text x="62" y="377" class="s">Claims • reference CSV</text>
+  <text x="62" y="418" class="tiny">Original files retained</text>
+  <text x="62" y="442" class="tiny">ADLS landing container</text>
+  <rect x="362" y="246" width="282" height="229" rx="14" fill="#fff" class="card"/>
+  <rect x="362" y="246" width="282" height="47" rx="12" fill="#f1dfcc"/>
+  <text x="382" y="276" class="h">Bronze</text>
+  <text x="382" y="320" class="s">ADF ForEach + Switch</text>
+  <text x="382" y="350" class="s">CSV / JSON → Parquet</text>
+  <text x="382" y="377" class="s">Ingestion metadata</text>
+  <text x="382" y="418" class="tiny">source/ingest_date=YYYY-MM-DD</text>
+  <text x="382" y="442" class="tiny">ADLS bronze container</text>
+  <rect x="682" y="246" width="282" height="229" rx="14" fill="#fff" class="card"/>
+  <rect x="682" y="246" width="282" height="47" rx="12" fill="#dce3ed"/>
+  <text x="702" y="276" class="h">Silver</text>
+  <text x="702" y="320" class="s">Resolve → per-dataset MERGE</text>
+  <text x="702" y="350" class="s">FHIR projection • privacy</text>
+  <text x="702" y="377" class="s">Types • DQ • deduplication</text>
+  <text x="702" y="418" class="tiny">Validate → register in UC</text>
+  <text x="702" y="442" class="tiny">11 Delta datasets</text>
+  <rect x="1002" y="246" width="356" height="229" rx="14" fill="#fff" class="card"/>
+  <rect x="1002" y="246" width="356" height="47" rx="12" fill="#f6e6ae"/>
+  <text x="1022" y="276" class="h">Gold</text>
+  <text x="1022" y="320" class="s">Version-gated Delta MERGE</text>
+  <text x="1022" y="350" class="s">6 dimensions • 7 facts • 1 bridge</text>
+  <text x="1022" y="377" class="s">Reconciliation quality gate</text>
+  <text x="1022" y="418" class="tiny">Unity Catalog external tables</text>
+  <text x="1022" y="442" class="tiny">ADLS gold container</text>
+  <path class="flow" d="M324 360 H360"/><path class="flow" d="M644 360 H680"/><path class="flow" d="M964 360 H1000"/>
+  <rect x="682" y="497" width="676" height="77" rx="12" fill="#edf0f9" class="card"/>
+  <text x="702" y="523" font-size="17" font-weight="700">Operations / Unity Catalog</text>
+  <text x="702" y="548" class="s">Silver audit, quarantine, partition status • Gold checkpoints and reconciliation</text>
+  <path class="control" d="M824 475 V495"/><path class="control" d="M1180 475 V495"/>
+  <text x="42" y="611" class="label">REPORTING • NO SQL WAREHOUSE OR SYNAPSE RUNTIME</text>
+  <rect x="42" y="635" width="418" height="106" rx="13" fill="#fff" class="card"/>
+  <text x="62" y="663" class="h">Separate quality cohort</text>
+  <text x="62" y="692" class="s">Synthetic pack → build_readmissions.py</text>
+  <text x="62" y="718" class="s">Monthly readmission aggregate CSV</text>
+  <rect x="518" y="635" width="386" height="106" rx="13" fill="#fff" class="card"/>
+  <text x="538" y="663" class="h">Local Gold snapshot</text>
+  <text x="538" y="692" class="s">Delta-aware export → 14 Parquet files</text>
+  <text x="538" y="718" class="s">Row-count manifest</text>
+  <rect x="962" y="635" width="396" height="106" rx="13" fill="#122a43"/>
+  <text x="982" y="663" class="h white">Power BI Desktop</text>
+  <text x="982" y="692" font-size="16" fill="#d9e8f7" style="fill:#d9e8f7">Imported semantic model + DAX</text>
+  <text x="982" y="718" font-size="16" style="fill:#d9e8f7">6 stakeholder report pages</text>
+  <path class="flow" d="M1250 475 V486 H1377 V600 H711 V633"/>
+  <path class="flow" d="M904 688 H960"/>
+  <path class="flow" d="M460 688 H480 V757 H1159 V743"/>
+  <rect x="42" y="790" width="1316" height="104" rx="13" fill="#e6edf5" class="card"/>
+  <text x="62" y="817" class="label">FOUNDATION</text>
+  <text x="62" y="846" font-size="18" font-weight="700">Bicep / Azure infrastructure</text>
+  <text x="62" y="872" class="s">Storage, ADF, Databricks, Key Vault, Log Analytics</text>
+  <text x="738" y="846" font-size="18" font-weight="700">GitHub + access controls</text>
+  <text x="738" y="872" class="s">Source control, job definitions, Entra identities, UC credentials</text>
+  <path class="flow" d="M42 924 H94"/><text x="106" y="929" class="tiny">Data / sequence</text>
+  <path class="control" d="M270 924 H322"/><text x="334" y="929" class="tiny">Orchestration / operational tracking</text>
+</svg>
