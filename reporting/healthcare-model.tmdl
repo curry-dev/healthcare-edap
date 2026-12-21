@@ -1,0 +1,1056 @@
+createOrReplace
+	model Model
+		culture: en-US
+		defaultPowerBIDataSourceVersion: powerBI_V3
+		sourceQueryCulture: en-US
+
+		expression ExportFolder = "C:\REPLACE_WITH_YOUR_PATH\healthcare-edap\reporting\powerbi-data" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+
+		table dim_date
+
+			column date_key
+				dataType: dateTime
+				sourceColumn: date_key
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column year
+				dataType: int64
+				sourceColumn: year
+				summarizeBy: none
+
+			column quarter
+				dataType: int64
+				sourceColumn: quarter
+				summarizeBy: none
+
+			column month
+				dataType: int64
+				sourceColumn: month
+				summarizeBy: none
+
+			column year_month
+				dataType: string
+				sourceColumn: year_month
+				summarizeBy: none
+
+			column day_of_week
+				dataType: int64
+				sourceColumn: day_of_week
+				summarizeBy: none
+
+			partition dim_date = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_date.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"date_key", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"month", Int64.Type}, {"year_month", type text}, {"day_of_week", Int64.Type}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table dim_fhir_patient
+
+			measure 'FHIR Patients' = DISTINCTCOUNTNOBLANK(dim_fhir_patient[patient_key])
+				formatString: #,0
+
+			column patient_key
+				dataType: string
+				sourceColumn: patient_key
+				summarizeBy: none
+				isHidden
+
+			column birth_year
+				dataType: int64
+				sourceColumn: birth_year
+				summarizeBy: none
+
+			column gender
+				dataType: string
+				sourceColumn: gender
+				summarizeBy: none
+
+			partition dim_fhir_patient = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_fhir_patient.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"patient_key", type text}, {"birth_year", Int64.Type}, {"gender", type text}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table dim_organization
+
+			column organization_key
+				dataType: string
+				sourceColumn: organization_key
+				summarizeBy: none
+				isHidden
+
+			column name
+				dataType: string
+				sourceColumn: name
+				summarizeBy: none
+
+			column state
+				dataType: string
+				sourceColumn: state
+				summarizeBy: none
+
+			partition dim_organization = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_organization.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"organization_key", type text}, {"name", type text}, {"state", type text}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table dim_patient
+
+			measure 'Total Patients' = DISTINCTCOUNTNOBLANK(dim_patient[patient_key])
+				formatString: #,0
+
+			column patient_key
+				dataType: string
+				sourceColumn: patient_key
+				summarizeBy: none
+				isHidden
+
+			column birth_year
+				dataType: int64
+				sourceColumn: birth_year
+				summarizeBy: none
+
+			column death_year
+				dataType: int64
+				sourceColumn: death_year
+				summarizeBy: none
+
+			column gender
+				dataType: string
+				sourceColumn: gender
+				summarizeBy: none
+
+			column race
+				dataType: string
+				sourceColumn: race
+				summarizeBy: none
+
+			column ethnicity
+				dataType: string
+				sourceColumn: ethnicity
+				summarizeBy: none
+
+			column state
+				dataType: string
+				sourceColumn: state
+				summarizeBy: none
+
+			partition dim_patient = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_patient.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"patient_key", type text}, {"birth_year", Int64.Type}, {"death_year", Int64.Type}, {"gender", type text}, {"race", type text}, {"ethnicity", type text}, {"state", type text}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table dim_payer
+
+			column payer_key
+				dataType: string
+				sourceColumn: payer_key
+				summarizeBy: none
+				isHidden
+
+			column name
+				dataType: string
+				sourceColumn: name
+				summarizeBy: none
+
+			column ownership
+				dataType: string
+				sourceColumn: ownership
+				summarizeBy: none
+
+			column state_headquartered
+				dataType: string
+				sourceColumn: state_headquartered
+				summarizeBy: none
+
+			partition dim_payer = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_payer.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"payer_key", type text}, {"name", type text}, {"ownership", type text}, {"state_headquartered", type text}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table dim_provider
+
+			column provider_key
+				dataType: string
+				sourceColumn: provider_key
+				summarizeBy: none
+				isHidden
+
+			column organization_key
+				dataType: string
+				sourceColumn: organization_key
+				summarizeBy: none
+				isHidden
+
+			column speciality
+				dataType: string
+				sourceColumn: speciality
+				summarizeBy: none
+
+			column gender
+				dataType: string
+				sourceColumn: gender
+				summarizeBy: none
+
+			column state
+				dataType: string
+				sourceColumn: state
+				summarizeBy: none
+
+			partition dim_provider = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_provider.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"provider_key", type text}, {"organization_key", type text}, {"speciality", type text}, {"gender", type text}, {"state", type text}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table bridge_fhir_code
+
+			column resource_key
+				dataType: string
+				sourceColumn: resource_key
+				summarizeBy: none
+				isHidden
+
+			column coding_key
+				dataType: string
+				sourceColumn: coding_key
+				summarizeBy: none
+				isHidden
+
+			column system
+				dataType: string
+				sourceColumn: system
+				summarizeBy: none
+
+			column code
+				dataType: string
+				sourceColumn: code
+				summarizeBy: none
+
+			partition bridge_fhir_code = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\bridge_fhir_code.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"resource_key", type text}, {"coding_key", type text}, {"system", type text}, {"code", type text}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table fact_claim
+
+			measure 'Total Claims' = COUNTROWS(fact_claim)
+				formatString: #,0
+
+			measure 'Primary Outstanding' = SUM(fact_claim[outstanding1])
+				formatString: $#,0.00
+
+			measure 'Secondary Outstanding' = SUM(fact_claim[outstanding2])
+				formatString: $#,0.00
+
+			measure 'Other Outstanding' = SUM(fact_claim[outstandingp])
+				formatString: $#,0.00
+
+			column claim_key
+				dataType: string
+				sourceColumn: claim_key
+				summarizeBy: none
+				isHidden
+
+			column patient_key
+				dataType: string
+				sourceColumn: patient_key
+				summarizeBy: none
+				isHidden
+
+			column provider_key
+				dataType: string
+				sourceColumn: provider_key
+				summarizeBy: none
+				isHidden
+
+			column encounter_key
+				dataType: string
+				sourceColumn: encounter_key
+				summarizeBy: none
+				isHidden
+
+			column primary_payer_key
+				dataType: string
+				sourceColumn: primary_payer_key
+				summarizeBy: none
+				isHidden
+
+			column secondary_payer_key
+				dataType: string
+				sourceColumn: secondary_payer_key
+				summarizeBy: none
+				isHidden
+
+			column event_date
+				dataType: dateTime
+				sourceColumn: event_date
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column status1
+				dataType: string
+				sourceColumn: status1
+				summarizeBy: none
+
+			column status2
+				dataType: string
+				sourceColumn: status2
+				summarizeBy: none
+
+			column statusp
+				dataType: string
+				sourceColumn: statusp
+				summarizeBy: none
+
+			column outstanding1
+				dataType: decimal
+				sourceColumn: outstanding1
+				summarizeBy: none
+				formatString: $#,0.00
+
+			column outstanding2
+				dataType: decimal
+				sourceColumn: outstanding2
+				summarizeBy: none
+				formatString: $#,0.00
+
+			column outstandingp
+				dataType: decimal
+				sourceColumn: outstandingp
+				summarizeBy: none
+				formatString: $#,0.00
+
+			column diagnosis1
+				dataType: string
+				sourceColumn: diagnosis1
+				summarizeBy: none
+
+			column diagnosis2
+				dataType: string
+				sourceColumn: diagnosis2
+				summarizeBy: none
+
+			column diagnosis3
+				dataType: string
+				sourceColumn: diagnosis3
+				summarizeBy: none
+
+			column diagnosis4
+				dataType: string
+				sourceColumn: diagnosis4
+				summarizeBy: none
+
+			column diagnosis5
+				dataType: string
+				sourceColumn: diagnosis5
+				summarizeBy: none
+
+			column diagnosis6
+				dataType: string
+				sourceColumn: diagnosis6
+				summarizeBy: none
+
+			column diagnosis7
+				dataType: string
+				sourceColumn: diagnosis7
+				summarizeBy: none
+
+			column diagnosis8
+				dataType: string
+				sourceColumn: diagnosis8
+				summarizeBy: none
+
+			partition fact_claim = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_claim.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"claim_key", type text}, {"patient_key", type text}, {"provider_key", type text}, {"encounter_key", type text}, {"primary_payer_key", type text}, {"secondary_payer_key", type text}, {"event_date", type date}, {"status1", type text}, {"status2", type text}, {"statusp", type text}, {"outstanding1", Currency.Type}, {"outstanding2", Currency.Type}, {"outstandingp", Currency.Type}, {"diagnosis1", type text}, {"diagnosis2", type text}, {"diagnosis3", type text}, {"diagnosis4", type text}, {"diagnosis5", type text}, {"diagnosis6", type text}, {"diagnosis7", type text}, {"diagnosis8", type text}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table fact_condition
+
+			measure 'Condition Records' = COUNTROWS(fact_condition)
+				formatString: #,0
+
+			column event_key
+				dataType: string
+				sourceColumn: event_key
+				summarizeBy: none
+				isHidden
+
+			column patient_key
+				dataType: string
+				sourceColumn: patient_key
+				summarizeBy: none
+				isHidden
+
+			column encounter_key
+				dataType: string
+				sourceColumn: encounter_key
+				summarizeBy: none
+				isHidden
+
+			column event_date
+				dataType: dateTime
+				sourceColumn: event_date
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column end_date
+				dataType: dateTime
+				sourceColumn: end_date
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column system
+				dataType: string
+				sourceColumn: system
+				summarizeBy: none
+
+			column code
+				dataType: string
+				sourceColumn: code
+				summarizeBy: none
+
+			partition fact_condition = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_condition.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"event_key", type text}, {"patient_key", type text}, {"encounter_key", type text}, {"event_date", type date}, {"end_date", type date}, {"system", type text}, {"code", type text}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table fact_encounter
+
+			measure 'Patients with Encounters' = DISTINCTCOUNTNOBLANK(fact_encounter[patient_key])
+				formatString: #,0
+
+			measure 'Total Encounters' = COUNTROWS(fact_encounter)
+				formatString: #,0
+
+			measure 'Inpatient Encounters' = CALCULATE([Total Encounters], KEEPFILTERS(fact_encounter[encounterclass] = "inpatient"))
+				formatString: #,0
+
+			measure 'Readmission Candidates' = CALCULATE([Total Encounters], KEEPFILTERS(fact_encounter[readmission_30d_candidate] = TRUE()))
+				formatString: #,0
+
+			measure 'Readmission Candidate Share' = DIVIDE([Readmission Candidates], [Inpatient Encounters])
+				formatString: 0.0%
+
+			measure 'Average Encounter Duration Hours' = AVERAGE(fact_encounter[duration_hours])
+				formatString: #,0.0
+
+			measure 'Encounter Claim Cost' = SUM(fact_encounter[total_claim_cost])
+				formatString: $#,0.00
+
+			measure 'Encounter Payer Coverage' = SUM(fact_encounter[payer_coverage])
+				formatString: $#,0.00
+
+			measure 'Encounter Uncovered Cost' = [Encounter Claim Cost] - [Encounter Payer Coverage]
+				formatString: $#,0.00
+
+			measure 'Encounter Coverage Share' = DIVIDE([Encounter Payer Coverage], [Encounter Claim Cost])
+				formatString: 0.0%
+
+			measure 'Average Encounter Claim Cost' = DIVIDE([Encounter Claim Cost], [Total Encounters])
+				formatString: $#,0.00
+
+			column encounter_key
+				dataType: string
+				sourceColumn: encounter_key
+				summarizeBy: none
+				isHidden
+
+			column patient_key
+				dataType: string
+				sourceColumn: patient_key
+				summarizeBy: none
+				isHidden
+
+			column provider_key
+				dataType: string
+				sourceColumn: provider_key
+				summarizeBy: none
+				isHidden
+
+			column organization_key
+				dataType: string
+				sourceColumn: organization_key
+				summarizeBy: none
+				isHidden
+
+			column payer_key
+				dataType: string
+				sourceColumn: payer_key
+				summarizeBy: none
+				isHidden
+
+			column event_date
+				dataType: dateTime
+				sourceColumn: event_date
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column discharge_date
+				dataType: dateTime
+				sourceColumn: discharge_date
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column encounterclass
+				dataType: string
+				sourceColumn: encounterclass
+				summarizeBy: none
+
+			column code
+				dataType: string
+				sourceColumn: code
+				summarizeBy: none
+
+			column reasoncode
+				dataType: string
+				sourceColumn: reasoncode
+				summarizeBy: none
+
+			column base_encounter_cost
+				dataType: decimal
+				sourceColumn: base_encounter_cost
+				summarizeBy: none
+				formatString: $#,0.00
+
+			column total_claim_cost
+				dataType: decimal
+				sourceColumn: total_claim_cost
+				summarizeBy: none
+				formatString: $#,0.00
+
+			column payer_coverage
+				dataType: decimal
+				sourceColumn: payer_coverage
+				summarizeBy: none
+				formatString: $#,0.00
+
+			column duration_hours
+				dataType: double
+				sourceColumn: duration_hours
+				summarizeBy: none
+
+			column readmission_30d_candidate
+				dataType: boolean
+				sourceColumn: readmission_30d_candidate
+				summarizeBy: none
+
+			partition fact_encounter = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_encounter.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"encounter_key", type text}, {"patient_key", type text}, {"provider_key", type text}, {"organization_key", type text}, {"payer_key", type text}, {"event_date", type date}, {"discharge_date", type date}, {"encounterclass", type text}, {"code", type text}, {"reasoncode", type text}, {"base_encounter_cost", Currency.Type}, {"total_claim_cost", Currency.Type}, {"payer_coverage", Currency.Type}, {"duration_hours", type number}, {"readmission_30d_candidate", type logical}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table fact_fhir_resource
+
+			measure 'FHIR Resources' = COUNTROWS(fact_fhir_resource)
+				formatString: #,0
+
+			column resource_key
+				dataType: string
+				sourceColumn: resource_key
+				summarizeBy: none
+				isHidden
+
+			column patient_key
+				dataType: string
+				sourceColumn: patient_key
+				summarizeBy: none
+				isHidden
+
+			column resource_type
+				dataType: string
+				sourceColumn: resource_type
+				summarizeBy: none
+
+			column status
+				dataType: string
+				sourceColumn: status
+				summarizeBy: none
+
+			column event_date
+				dataType: dateTime
+				sourceColumn: event_date
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column end_date
+				dataType: dateTime
+				sourceColumn: end_date
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column numeric_value
+				dataType: double
+				sourceColumn: numeric_value
+				summarizeBy: none
+
+			column unit
+				dataType: string
+				sourceColumn: unit
+				summarizeBy: none
+
+			column outcome
+				dataType: string
+				sourceColumn: outcome
+				summarizeBy: none
+
+			column encounter_key
+				dataType: string
+				sourceColumn: encounter_key
+				summarizeBy: none
+				isHidden
+
+			partition fact_fhir_resource = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_fhir_resource.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"resource_key", type text}, {"patient_key", type text}, {"resource_type", type text}, {"status", type text}, {"event_date", type date}, {"end_date", type date}, {"numeric_value", type number}, {"unit", type text}, {"outcome", type text}, {"encounter_key", type text}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table fact_medication
+
+			measure 'Medication Records' = COUNTROWS(fact_medication)
+				formatString: #,0
+
+			measure 'Medication Cost' = SUM(fact_medication[totalcost])
+				formatString: $#,0.00
+
+			measure 'Medication Coverage' = SUM(fact_medication[payer_coverage])
+				formatString: $#,0.00
+
+			column event_key
+				dataType: string
+				sourceColumn: event_key
+				summarizeBy: none
+				isHidden
+
+			column patient_key
+				dataType: string
+				sourceColumn: patient_key
+				summarizeBy: none
+				isHidden
+
+			column encounter_key
+				dataType: string
+				sourceColumn: encounter_key
+				summarizeBy: none
+				isHidden
+
+			column payer_key
+				dataType: string
+				sourceColumn: payer_key
+				summarizeBy: none
+				isHidden
+
+			column event_date
+				dataType: dateTime
+				sourceColumn: event_date
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column end_date
+				dataType: dateTime
+				sourceColumn: end_date
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column code
+				dataType: string
+				sourceColumn: code
+				summarizeBy: none
+
+			column base_cost
+				dataType: decimal
+				sourceColumn: base_cost
+				summarizeBy: none
+				formatString: $#,0.00
+
+			column payer_coverage
+				dataType: decimal
+				sourceColumn: payer_coverage
+				summarizeBy: none
+				formatString: $#,0.00
+
+			column dispenses
+				dataType: int64
+				sourceColumn: dispenses
+				summarizeBy: none
+
+			column totalcost
+				dataType: decimal
+				sourceColumn: totalcost
+				summarizeBy: none
+				formatString: $#,0.00
+
+			partition fact_medication = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_medication.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"event_key", type text}, {"patient_key", type text}, {"encounter_key", type text}, {"payer_key", type text}, {"event_date", type date}, {"end_date", type date}, {"code", type text}, {"base_cost", Currency.Type}, {"payer_coverage", Currency.Type}, {"dispenses", Int64.Type}, {"totalcost", Currency.Type}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table fact_observation
+
+			measure 'Observation Records' = COUNTROWS(fact_observation)
+				formatString: #,0
+
+			column event_key
+				dataType: string
+				sourceColumn: event_key
+				summarizeBy: none
+				isHidden
+
+			column patient_key
+				dataType: string
+				sourceColumn: patient_key
+				summarizeBy: none
+				isHidden
+
+			column encounter_key
+				dataType: string
+				sourceColumn: encounter_key
+				summarizeBy: none
+				isHidden
+
+			column event_date
+				dataType: dateTime
+				sourceColumn: event_date
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column category
+				dataType: string
+				sourceColumn: category
+				summarizeBy: none
+
+			column code
+				dataType: string
+				sourceColumn: code
+				summarizeBy: none
+
+			column units
+				dataType: string
+				sourceColumn: units
+				summarizeBy: none
+
+			column numeric_value
+				dataType: double
+				sourceColumn: numeric_value
+				summarizeBy: none
+
+			partition fact_observation = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_observation.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"event_key", type text}, {"patient_key", type text}, {"encounter_key", type text}, {"event_date", type date}, {"category", type text}, {"code", type text}, {"units", type text}, {"numeric_value", type number}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		table fact_procedure
+
+			measure 'Procedure Records' = COUNTROWS(fact_procedure)
+				formatString: #,0
+
+			measure 'Procedure Base Cost' = SUM(fact_procedure[base_cost])
+				formatString: $#,0.00
+
+			column event_key
+				dataType: string
+				sourceColumn: event_key
+				summarizeBy: none
+				isHidden
+
+			column patient_key
+				dataType: string
+				sourceColumn: patient_key
+				summarizeBy: none
+				isHidden
+
+			column encounter_key
+				dataType: string
+				sourceColumn: encounter_key
+				summarizeBy: none
+				isHidden
+
+			column event_date
+				dataType: dateTime
+				sourceColumn: event_date
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column end_date
+				dataType: dateTime
+				sourceColumn: end_date
+				summarizeBy: none
+				formatString: yyyy-MM-dd
+
+			column system
+				dataType: string
+				sourceColumn: system
+				summarizeBy: none
+
+			column code
+				dataType: string
+				sourceColumn: code
+				summarizeBy: none
+
+			column base_cost
+				dataType: decimal
+				sourceColumn: base_cost
+				summarizeBy: none
+				formatString: $#,0.00
+
+			partition fact_procedure = m
+				mode: import
+				source =
+						let
+						    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_procedure.parquet")),
+						    Typed = Table.TransformColumnTypes(Source, {{"event_key", type text}, {"patient_key", type text}, {"encounter_key", type text}, {"event_date", type date}, {"end_date", type date}, {"system", type text}, {"code", type text}, {"base_cost", Currency.Type}}, "en-US")
+						in
+						    Typed
+
+			annotation PBI_NavigationStepName = Navigation
+			annotation PBI_ResultType = Table
+
+		relationship fact_encounter_patient_key_dim_patient
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_encounter.patient_key
+			toColumn: dim_patient.patient_key
+
+		relationship fact_claim_patient_key_dim_patient
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_claim.patient_key
+			toColumn: dim_patient.patient_key
+
+		relationship fact_condition_patient_key_dim_patient
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_condition.patient_key
+			toColumn: dim_patient.patient_key
+
+		relationship fact_procedure_patient_key_dim_patient
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_procedure.patient_key
+			toColumn: dim_patient.patient_key
+
+		relationship fact_medication_patient_key_dim_patient
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_medication.patient_key
+			toColumn: dim_patient.patient_key
+
+		relationship fact_observation_patient_key_dim_patient
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_observation.patient_key
+			toColumn: dim_patient.patient_key
+
+		relationship fact_encounter_provider_key_dim_provider
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_encounter.provider_key
+			toColumn: dim_provider.provider_key
+
+		relationship fact_claim_provider_key_dim_provider
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_claim.provider_key
+			toColumn: dim_provider.provider_key
+
+		relationship fact_encounter_organization_key_dim_organization
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_encounter.organization_key
+			toColumn: dim_organization.organization_key
+
+		relationship fact_encounter_payer_key_dim_payer
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_encounter.payer_key
+			toColumn: dim_payer.payer_key
+
+		relationship fact_claim_primary_payer_key_dim_payer
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_claim.primary_payer_key
+			toColumn: dim_payer.payer_key
+
+		relationship fact_claim_secondary_payer_key_dim_payer
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_claim.secondary_payer_key
+			toColumn: dim_payer.payer_key
+			isActive: false
+
+		relationship fact_medication_payer_key_dim_payer
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_medication.payer_key
+			toColumn: dim_payer.payer_key
+
+		relationship fact_encounter_event_date_dim_date
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_encounter.event_date
+			toColumn: dim_date.date_key
+
+		relationship fact_claim_event_date_dim_date
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_claim.event_date
+			toColumn: dim_date.date_key
+
+		relationship fact_condition_event_date_dim_date
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_condition.event_date
+			toColumn: dim_date.date_key
+
+		relationship fact_procedure_event_date_dim_date
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_procedure.event_date
+			toColumn: dim_date.date_key
+
+		relationship fact_medication_event_date_dim_date
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_medication.event_date
+			toColumn: dim_date.date_key
+
+		relationship fact_observation_event_date_dim_date
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_observation.event_date
+			toColumn: dim_date.date_key
+
+		relationship fact_fhir_resource_event_date_dim_date
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_fhir_resource.event_date
+			toColumn: dim_date.date_key
+
+		relationship fact_fhir_resource_patient_key_dim_fhir_patient
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: fact_fhir_resource.patient_key
+			toColumn: dim_fhir_patient.patient_key
+
+		relationship bridge_fhir_code_resource_key_fact_fhir_resource
+			fromCardinality: many
+			toCardinality: one
+			crossFilteringBehavior: oneDirection
+			fromColumn: bridge_fhir_code.resource_key
+			toColumn: fact_fhir_resource.resource_key
+
+		cultureInfo en-US
+
+		annotation PBI_QueryOrder = ["ExportFolder","dim_date","dim_fhir_patient","dim_organization","dim_patient","dim_payer","dim_provider","bridge_fhir_code","fact_claim","fact_condition","fact_encounter","fact_fhir_resource","fact_medication","fact_observation","fact_procedure"]
+

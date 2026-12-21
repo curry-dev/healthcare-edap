@@ -1,0 +1,15 @@
+table,delta_rows,parquet_rows
+dim_date,73414,73414
+dim_patient,1125,1125
+dim_provider,815,815
+dim_organization,815,815
+dim_payer,10,10
+dim_fhir_patient,100,100
+fact_encounter,65946,65946
+fact_claim,117775,117775
+fact_condition,39585,39585
+fact_procedure,179100,179100
+fact_medication,51829,51829
+fact_observation,816125,816125
+fact_fhir_resource,162215,162215
+bridge_fhir_code,117795,117795

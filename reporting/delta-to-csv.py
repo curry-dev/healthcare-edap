@@ -34,7 +34,7 @@ for table in TABLES:
             f"Missing Delta transaction log: {SOURCE / table}"
         )
 
-TARGET.mkdir(exist_ok=False)
+TARGET.mkdir(parents=True, exist_ok=True)
 
 con = duckdb.connect()
 con.execute("INSTALL delta")
@@ -43,7 +43,7 @@ con.execute("LOAD delta")
 results = []
 
 for table in TABLES:
-    source_path = (SOURCE / table).resolve().as_uri()
+    source_path = (SOURCE / table).resolve().as_posix()
     output_path = TARGET / f"{table}.parquet"
 
     relation = con.sql(
@@ -51,13 +51,13 @@ for table in TABLES:
         params=[source_path]
     )
 
-    expected = relation.count("*").fetchone()[0]
+    expected = relation.count("*").fetchall()[0][0]
     relation.write_parquet(str(output_path))
 
-    actual = con.execute(
+    actual = con.sql(
         "SELECT COUNT(*) FROM read_parquet(?)",
-        [str(output_path)]
-    ).fetchone()[0]
+        params=[str(output_path)]
+    ).fetchall()[0][0]
 
     if expected != actual:
         raise ValueError(f"Row count mismatch: {table}")
