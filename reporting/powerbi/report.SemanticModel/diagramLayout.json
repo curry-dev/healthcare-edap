@@ -1,0 +1,217 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 253.86533740949869
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1145.1479124637367,
+            "y": 954.943278582856
+          },
+          "nodeIndex": "agg_readmission_monthly",
+          "nodeLineageTag": "84eefdbd-2cf9-4d27-a3cd-22fc8ea7b42e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 189.66724975595412,
+            "y": 199.73757117245452
+          },
+          "nodeIndex": "bridge_fhir_code",
+          "nodeLineageTag": "a28b4d2c-f67d-4f6c-bda6-91197011dabf",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 623.46501430270564,
+            "y": 699.9168076265189
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "1de644c6-8f7a-4d33-a18e-8d2efd4c647c",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 943.60526777926043,
+            "y": 217.22678188499316
+          },
+          "nodeIndex": "dim_fhir_patient",
+          "nodeLineageTag": "b8309fca-2e7f-4919-a6cb-c72b83c029d5",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 784.9839902330084,
+            "y": 1920.5013697777631
+          },
+          "nodeIndex": "dim_organization",
+          "nodeLineageTag": "3675e343-a9db-4665-8a16-122a480cd72a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 372.12424107601328,
+            "y": 976.97898212755149
+          },
+          "nodeIndex": "dim_patient",
+          "nodeLineageTag": "30d57130-7338-421d-ae98-1683921e719e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 177.40903177394398,
+            "y": 1552.7976064063728
+          },
+          "nodeIndex": "dim_payer",
+          "nodeLineageTag": "bc32b84d-c61d-457e-8036-ea96e463409a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 817.34524636118977,
+            "y": 1625.726768887657
+          },
+          "nodeIndex": "dim_provider",
+          "nodeLineageTag": "a3933440-9dc1-4b68-a3e5-bf79c4a0bb33",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 464.41638249642313,
+            "y": 1302.5192391778412
+          },
+          "nodeIndex": "fact_claim",
+          "nodeLineageTag": "96437812-6ad9-495f-bc61-51f1679540ac",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 336.9760816334134,
+            "y": 495.615991200375
+          },
+          "nodeIndex": "fact_condition",
+          "nodeLineageTag": "2c586f22-63f0-49f6-b940-8337d1adee7a",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 531.57210230139992,
+            "y": 1656.1235542022487
+          },
+          "nodeIndex": "fact_encounter",
+          "nodeLineageTag": "54cc8f26-aee4-498f-a4b4-51519e82052f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 624.10380622283378,
+            "y": 276.86983089902174
+          },
+          "nodeIndex": "fact_fhir_resource",
+          "nodeLineageTag": "09442ba2-4e64-47b1-8355-ab9e9e4cde31",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 85.321899389348118,
+            "y": 1080.1052595902713
+          },
+          "nodeIndex": "fact_medication",
+          "nodeLineageTag": "671a25f3-ca98-48c4-bcfe-98391ed772ee",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 760.77167511197888,
+            "y": 976.77693955057839
+          },
+          "nodeIndex": "fact_observation",
+          "nodeLineageTag": "250bca17-bfe0-4b75-8447-8c1e9951d916",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 702.74368535754866
+          },
+          "nodeIndex": "fact_procedure",
+          "nodeLineageTag": "ffb99930-aa77-4fae-a941-9d78ae11a4b7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 14
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 44.905697313104135,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
