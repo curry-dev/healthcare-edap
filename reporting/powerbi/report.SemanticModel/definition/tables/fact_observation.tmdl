@@ -1,0 +1,74 @@
+table fact_observation
+	lineageTag: 250bca17-bfe0-4b75-8447-8c1e9951d916
+
+	measure 'Observation Records' = COUNTROWS(fact_observation)
+		formatString: #,0
+		lineageTag: 6f14d509-7a76-4b91-b6d5-15ba46b49f44
+
+	column event_key
+		dataType: string
+		isHidden
+		lineageTag: dcff9213-be95-429a-b200-b7601eaa7f8a
+		summarizeBy: none
+		sourceColumn: event_key
+
+	column patient_key
+		dataType: string
+		isHidden
+		lineageTag: 25f3b45c-16eb-4bda-9cef-a41718325834
+		summarizeBy: none
+		sourceColumn: patient_key
+
+	column encounter_key
+		dataType: string
+		isHidden
+		lineageTag: 9d633709-e3e5-409e-9239-96ce6c54bb3c
+		summarizeBy: none
+		sourceColumn: encounter_key
+
+	column event_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: ab82f458-0e4b-474a-b2f8-aabc28c486a9
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column category
+		dataType: string
+		lineageTag: 9191a5f6-c8b5-49f3-ac06-0395585adc88
+		summarizeBy: none
+		sourceColumn: category
+
+	column code
+		dataType: string
+		lineageTag: d38ab88d-43b1-4581-aac1-bb92110d54dd
+		summarizeBy: none
+		sourceColumn: code
+
+	column units
+		dataType: string
+		lineageTag: 0ba5e41f-b195-46b4-8871-9466f315d560
+		summarizeBy: none
+		sourceColumn: units
+
+	column numeric_value
+		dataType: double
+		lineageTag: bd32cf89-2972-4b86-b00d-0b6ab6790b34
+		summarizeBy: none
+		sourceColumn: numeric_value
+
+	partition fact_observation = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_observation.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"event_key", type text}, {"patient_key", type text}, {"encounter_key", type text}, {"event_date", type date}, {"category", type text}, {"code", type text}, {"units", type text}, {"numeric_value", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,68 @@
+table dim_date
+	lineageTag: 1de644c6-8f7a-4d33-a18e-8d2efd4c647c
+
+	column date_key
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: f5fc2428-385e-4134-a05c-306626bf1b35
+		summarizeBy: none
+		sourceColumn: date_key
+
+		variation Variation
+			isDefault
+			relationship: 3ac08aef-f144-4596-a87e-8fed5fb7c839
+			defaultHierarchy: LocalDateTable_8d6bbe41-ee6d-4d60-9d39-dd0ef852d428.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		lineageTag: 31de9513-b16f-47aa-9bf0-7b0e00496e62
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		lineageTag: 346e2fcf-cbfe-443d-bb12-4798e5aab4df
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		lineageTag: 1550e260-b70f-43f0-a22b-413acfabca21
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: e6192a56-3016-45f1-a96b-87ec47d8adb7
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column day_of_week
+		dataType: int64
+		lineageTag: 8e61f624-34aa-4377-990a-262292aea39c
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_date.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date_key", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"month", Int64.Type}, {"year_month", type text}, {"day_of_week", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

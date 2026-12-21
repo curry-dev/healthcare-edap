@@ -1,0 +1,41 @@
+table dim_payer
+	lineageTag: bc32b84d-c61d-457e-8036-ea96e463409a
+
+	column payer_key
+		dataType: string
+		isHidden
+		lineageTag: 8673847f-fc94-47f7-bd15-8e40b29425cb
+		summarizeBy: none
+		sourceColumn: payer_key
+
+	column name
+		dataType: string
+		lineageTag: 758c5006-140a-4b1a-8cc9-edb31d9780c2
+		summarizeBy: none
+		sourceColumn: name
+
+	column ownership
+		dataType: string
+		lineageTag: 40575b45-949a-4408-bb8d-5af06fadc402
+		summarizeBy: none
+		sourceColumn: ownership
+
+	column state_headquartered
+		dataType: string
+		lineageTag: f52216fd-6ee3-4145-ba12-b4da005ee95d
+		summarizeBy: none
+		sourceColumn: state_headquartered
+
+	partition dim_payer = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_payer.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"payer_key", type text}, {"name", type text}, {"ownership", type text}, {"state_headquartered", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

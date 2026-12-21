@@ -1,0 +1,119 @@
+relationship fact_encounter_patient_key_dim_patient
+	fromColumn: fact_encounter.patient_key
+	toColumn: dim_patient.patient_key
+
+relationship fact_claim_patient_key_dim_patient
+	fromColumn: fact_claim.patient_key
+	toColumn: dim_patient.patient_key
+
+relationship fact_condition_patient_key_dim_patient
+	fromColumn: fact_condition.patient_key
+	toColumn: dim_patient.patient_key
+
+relationship fact_procedure_patient_key_dim_patient
+	fromColumn: fact_procedure.patient_key
+	toColumn: dim_patient.patient_key
+
+relationship fact_medication_patient_key_dim_patient
+	fromColumn: fact_medication.patient_key
+	toColumn: dim_patient.patient_key
+
+relationship fact_observation_patient_key_dim_patient
+	fromColumn: fact_observation.patient_key
+	toColumn: dim_patient.patient_key
+
+relationship fact_encounter_provider_key_dim_provider
+	fromColumn: fact_encounter.provider_key
+	toColumn: dim_provider.provider_key
+
+relationship fact_claim_provider_key_dim_provider
+	fromColumn: fact_claim.provider_key
+	toColumn: dim_provider.provider_key
+
+relationship fact_encounter_organization_key_dim_organization
+	fromColumn: fact_encounter.organization_key
+	toColumn: dim_organization.organization_key
+
+relationship fact_encounter_payer_key_dim_payer
+	fromColumn: fact_encounter.payer_key
+	toColumn: dim_payer.payer_key
+
+relationship fact_claim_primary_payer_key_dim_payer
+	fromColumn: fact_claim.primary_payer_key
+	toColumn: dim_payer.payer_key
+
+relationship fact_claim_secondary_payer_key_dim_payer
+	isActive: false
+	fromColumn: fact_claim.secondary_payer_key
+	toColumn: dim_payer.payer_key
+
+relationship fact_medication_payer_key_dim_payer
+	fromColumn: fact_medication.payer_key
+	toColumn: dim_payer.payer_key
+
+relationship fact_encounter_event_date_dim_date
+	fromColumn: fact_encounter.event_date
+	toColumn: dim_date.date_key
+
+relationship fact_claim_event_date_dim_date
+	fromColumn: fact_claim.event_date
+	toColumn: dim_date.date_key
+
+relationship fact_condition_event_date_dim_date
+	fromColumn: fact_condition.event_date
+	toColumn: dim_date.date_key
+
+relationship fact_procedure_event_date_dim_date
+	fromColumn: fact_procedure.event_date
+	toColumn: dim_date.date_key
+
+relationship fact_medication_event_date_dim_date
+	fromColumn: fact_medication.event_date
+	toColumn: dim_date.date_key
+
+relationship fact_observation_event_date_dim_date
+	fromColumn: fact_observation.event_date
+	toColumn: dim_date.date_key
+
+relationship fact_fhir_resource_event_date_dim_date
+	fromColumn: fact_fhir_resource.event_date
+	toColumn: dim_date.date_key
+
+relationship fact_fhir_resource_patient_key_dim_fhir_patient
+	fromColumn: fact_fhir_resource.patient_key
+	toColumn: dim_fhir_patient.patient_key
+
+relationship bridge_fhir_code_resource_key_fact_fhir_resource
+	fromColumn: bridge_fhir_code.resource_key
+	toColumn: fact_fhir_resource.resource_key
+
+relationship 3ac08aef-f144-4596-a87e-8fed5fb7c839
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.date_key
+	toColumn: LocalDateTable_8d6bbe41-ee6d-4d60-9d39-dd0ef852d428.Date
+
+relationship 47735a72-aded-43e3-ba48-6c32bc39959d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_condition.end_date
+	toColumn: LocalDateTable_1dbe1d4a-c618-4b72-a1bd-809482c0a850.Date
+
+relationship 04842d64-88d9-4245-a658-d18cf474521e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_encounter.discharge_date
+	toColumn: LocalDateTable_b8efc175-6c19-4e68-84cf-379064b3bc54.Date
+
+relationship 88dd6890-501e-426c-ad84-eb6dea32b1a3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_fhir_resource.end_date
+	toColumn: LocalDateTable_61bf44d9-8443-476c-b538-7b9578fce7b4.Date
+
+relationship 3b24870e-a89a-4049-b29a-5edacafa2fd6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_medication.end_date
+	toColumn: LocalDateTable_7a1ace15-1962-41ea-9981-c5a0f2ea3422.Date
+
+relationship 5270c6da-4b76-4c3d-b376-2e9d47d39bdb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_procedure.end_date
+	toColumn: LocalDateTable_ea145ef5-d547-421c-85a4-d204b7d93512.Date
+

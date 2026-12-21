@@ -1,0 +1,48 @@
+table dim_provider
+	lineageTag: a3933440-9dc1-4b68-a3e5-bf79c4a0bb33
+
+	column provider_key
+		dataType: string
+		isHidden
+		lineageTag: e9394452-d8d7-4083-928c-667a246dcc24
+		summarizeBy: none
+		sourceColumn: provider_key
+
+	column organization_key
+		dataType: string
+		isHidden
+		lineageTag: 00527f7e-3514-4427-a4b6-c9a257b467ab
+		summarizeBy: none
+		sourceColumn: organization_key
+
+	column speciality
+		dataType: string
+		lineageTag: fcb04752-10ce-4bf8-ae75-80fb31379c9f
+		summarizeBy: none
+		sourceColumn: speciality
+
+	column gender
+		dataType: string
+		lineageTag: 45695da1-e701-4ad5-8775-1f57d409aa63
+		summarizeBy: none
+		sourceColumn: gender
+
+	column state
+		dataType: string
+		lineageTag: 15e94ad8-a3d4-4b71-a10e-effa3e8f3e5e
+		summarizeBy: none
+		sourceColumn: state
+
+	partition dim_provider = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_provider.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"provider_key", type text}, {"organization_key", type text}, {"speciality", type text}, {"gender", type text}, {"state", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

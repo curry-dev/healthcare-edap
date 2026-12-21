@@ -1,0 +1,63 @@
+table dim_patient
+	lineageTag: 30d57130-7338-421d-ae98-1683921e719e
+
+	measure 'Total Patients' = DISTINCTCOUNTNOBLANK(dim_patient[patient_key])
+		formatString: #,0
+		lineageTag: 736be314-7e77-4de5-b82b-21d56c43039e
+
+	column patient_key
+		dataType: string
+		isHidden
+		lineageTag: fe75e055-7c80-473c-b8d7-f5a6239f87db
+		summarizeBy: none
+		sourceColumn: patient_key
+
+	column birth_year
+		dataType: int64
+		lineageTag: ad941558-89c2-492c-81ef-4c158caafa18
+		summarizeBy: none
+		sourceColumn: birth_year
+
+	column death_year
+		dataType: int64
+		lineageTag: 2b487a4a-5dd4-4e52-b944-78e5d3147e24
+		summarizeBy: none
+		sourceColumn: death_year
+
+	column gender
+		dataType: string
+		lineageTag: af634e6b-10a9-4fc8-8af4-5b501c4d7b2d
+		summarizeBy: none
+		sourceColumn: gender
+
+	column race
+		dataType: string
+		lineageTag: 500f89d1-ef7a-4756-a802-32fd2dd03635
+		summarizeBy: none
+		sourceColumn: race
+
+	column ethnicity
+		dataType: string
+		lineageTag: 41aa67ff-b68b-4c32-8b00-1941a53d652a
+		summarizeBy: none
+		sourceColumn: ethnicity
+
+	column state
+		dataType: string
+		lineageTag: 86f7bfcd-5ef5-461b-b4bf-c1b84d5130e8
+		summarizeBy: none
+		sourceColumn: state
+
+	partition dim_patient = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_patient.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"patient_key", type text}, {"birth_year", Int64.Type}, {"death_year", Int64.Type}, {"gender", type text}, {"race", type text}, {"ethnicity", type text}, {"state", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

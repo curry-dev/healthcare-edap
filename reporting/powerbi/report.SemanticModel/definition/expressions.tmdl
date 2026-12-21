@@ -1,0 +1,5 @@
+expression ExportFolder = "C:\Users\DeveeDeshmukh\OneDrive - California Creative Solutions, Inc\Desktop\projects\healthcare-edap\reporting\powerbi-data" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+	lineageTag: 3b034152-f7b0-4b1e-b911-6b6666ce9138
+
+	annotation PBI_ResultType = Text
+

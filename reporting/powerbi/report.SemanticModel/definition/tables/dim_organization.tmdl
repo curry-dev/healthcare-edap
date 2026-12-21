@@ -1,0 +1,35 @@
+table dim_organization
+	lineageTag: 3675e343-a9db-4665-8a16-122a480cd72a
+
+	column organization_key
+		dataType: string
+		isHidden
+		lineageTag: 3cd377d1-1de8-43f1-8ea9-9c5e11551c58
+		summarizeBy: none
+		sourceColumn: organization_key
+
+	column name
+		dataType: string
+		lineageTag: 1ee04c63-3d5a-4e4a-beea-82864cc9d411
+		summarizeBy: none
+		sourceColumn: name
+
+	column state
+		dataType: string
+		lineageTag: e100f14f-ebe7-4e35-83db-e1110febbe94
+		summarizeBy: none
+		sourceColumn: state
+
+	partition dim_organization = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_organization.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"organization_key", type text}, {"name", type text}, {"state", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

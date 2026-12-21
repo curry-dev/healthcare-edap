@@ -1,0 +1,177 @@
+table fact_encounter
+	lineageTag: 54cc8f26-aee4-498f-a4b4-51519e82052f
+
+	measure 'Patients with Encounters' = DISTINCTCOUNTNOBLANK(fact_encounter[patient_key])
+		formatString: #,0
+		lineageTag: 3d9aef1c-f730-4647-ac99-f19a9ead918f
+
+	measure 'Total Encounters' = COUNTROWS(fact_encounter)
+		formatString: #,0
+		lineageTag: a00a969e-5f0c-42ac-9806-2ce72d488be4
+
+	measure 'Inpatient Encounters' = CALCULATE([Total Encounters], KEEPFILTERS(fact_encounter[encounterclass] = "inpatient"))
+		formatString: #,0
+		lineageTag: 181fc290-1ac0-462a-b2e9-aac01c80ed14
+
+	measure 'Readmission Candidates' = CALCULATE([Total Encounters], KEEPFILTERS(fact_encounter[readmission_30d_candidate] = TRUE()))
+		formatString: #,0
+		lineageTag: ef3b8349-638f-4af2-a7d2-311d2ee2377f
+
+	measure 'Readmission Candidate Share' = DIVIDE([Readmission Candidates], [Inpatient Encounters])
+		formatString: 0.0%
+		lineageTag: c3a089c1-6c81-4a59-8e3a-390ef982aefb
+
+	measure 'Average Encounter Duration Hours' = AVERAGE(fact_encounter[duration_hours])
+		formatString: #,0.0
+		lineageTag: 03cceb3c-5221-49ce-ae05-5a8f91357a4f
+
+	measure 'Encounter Claim Cost' = SUM(fact_encounter[total_claim_cost])
+		formatString: $#,0.00
+		lineageTag: b8809af9-eeeb-4f09-af88-999a316cba92
+
+	measure 'Encounter Payer Coverage' = SUM(fact_encounter[payer_coverage])
+		formatString: $#,0.00
+		lineageTag: ea846a29-d17e-4ff9-8bef-b1fbdf51a141
+
+	measure 'Encounter Uncovered Cost' = [Encounter Claim Cost] - [Encounter Payer Coverage]
+		formatString: $#,0.00
+		lineageTag: e72d5a80-c607-42ab-9838-16340c6ace1d
+
+	measure 'Encounter Coverage Share' = DIVIDE([Encounter Payer Coverage], [Encounter Claim Cost])
+		formatString: 0.0%
+		lineageTag: e6d67228-1aee-4b28-8c3a-303ef37647b1
+
+	measure 'Average Encounter Claim Cost' = DIVIDE([Encounter Claim Cost], [Total Encounters])
+		formatString: $#,0.00
+		lineageTag: 6556ebca-c546-47f5-9466-5b0fb8fc2118
+
+	column encounter_key
+		dataType: string
+		isHidden
+		lineageTag: c9928d9c-196c-4e08-8b17-3ff09a42b2e1
+		summarizeBy: none
+		sourceColumn: encounter_key
+
+	column patient_key
+		dataType: string
+		isHidden
+		lineageTag: e17a5d54-2418-4f8d-b1b4-e1a23e22b2cc
+		summarizeBy: none
+		sourceColumn: patient_key
+
+	column provider_key
+		dataType: string
+		isHidden
+		lineageTag: e3754f57-60c3-4b4a-81d1-d00dfc26e6a2
+		summarizeBy: none
+		sourceColumn: provider_key
+
+	column organization_key
+		dataType: string
+		isHidden
+		lineageTag: 0d2454f7-849f-42d1-9642-5866aa88aadc
+		summarizeBy: none
+		sourceColumn: organization_key
+
+	column payer_key
+		dataType: string
+		isHidden
+		lineageTag: 8a41fa3e-b81d-403f-852d-4095b1ba7407
+		summarizeBy: none
+		sourceColumn: payer_key
+
+	column event_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: dcf7fa47-a9cb-487b-bc36-799b90a6d3d4
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column discharge_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: ef9518fb-7bfc-4e41-b729-36a13a06dc14
+		summarizeBy: none
+		sourceColumn: discharge_date
+
+		variation Variation
+			isDefault
+			relationship: 04842d64-88d9-4245-a658-d18cf474521e
+			defaultHierarchy: LocalDateTable_b8efc175-6c19-4e68-84cf-379064b3bc54.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column encounterclass
+		dataType: string
+		lineageTag: a74396cb-55fd-4775-b3e3-6b207cc26e6c
+		summarizeBy: none
+		sourceColumn: encounterclass
+
+	column code
+		dataType: string
+		lineageTag: fc5fe287-d6e3-46b8-bab2-208bc8ef7a02
+		summarizeBy: none
+		sourceColumn: code
+
+	column reasoncode
+		dataType: string
+		lineageTag: 0ac46509-01c0-470b-9e4c-f888254da0ae
+		summarizeBy: none
+		sourceColumn: reasoncode
+
+	column base_encounter_cost
+		dataType: decimal
+		formatString: $#,0.00
+		lineageTag: ded78b7a-3b59-46c3-b8d0-6fabd9876957
+		summarizeBy: sum
+		sourceColumn: base_encounter_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_claim_cost
+		dataType: decimal
+		formatString: $#,0.00
+		lineageTag: e2b736be-2a6a-4365-87b2-334c68031be8
+		summarizeBy: sum
+		sourceColumn: total_claim_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column payer_coverage
+		dataType: decimal
+		formatString: $#,0.00
+		lineageTag: 7ed4cf46-5f2e-4b04-b38e-d4eb89b1eb0a
+		summarizeBy: sum
+		sourceColumn: payer_coverage
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_hours
+		dataType: double
+		lineageTag: d16b41e4-391e-428d-bfc7-faf2f4bfea7e
+		summarizeBy: sum
+		sourceColumn: duration_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column readmission_30d_candidate
+		dataType: boolean
+		lineageTag: e5c69034-6a19-45e8-ab19-10dcfcff99d1
+		summarizeBy: none
+		sourceColumn: readmission_30d_candidate
+
+	partition fact_encounter = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_encounter.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"encounter_key", type text}, {"patient_key", type text}, {"provider_key", type text}, {"organization_key", type text}, {"payer_key", type text}, {"event_date", type date}, {"discharge_date", type date}, {"encounterclass", type text}, {"code", type text}, {"reasoncode", type text}, {"base_encounter_cost", Currency.Type}, {"total_claim_cost", Currency.Type}, {"payer_coverage", Currency.Type}, {"duration_hours", type number}, {"readmission_30d_candidate", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

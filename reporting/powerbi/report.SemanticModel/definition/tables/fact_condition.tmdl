@@ -1,0 +1,76 @@
+table fact_condition
+	lineageTag: 2c586f22-63f0-49f6-b940-8337d1adee7a
+
+	measure 'Condition Records' = COUNTROWS(fact_condition)
+		formatString: #,0
+		lineageTag: b199ddf3-c857-47d0-befd-0dea4499d396
+
+	column event_key
+		dataType: string
+		isHidden
+		lineageTag: 8b230236-d8c9-48b8-9bd5-7addf4348cc5
+		summarizeBy: none
+		sourceColumn: event_key
+
+	column patient_key
+		dataType: string
+		isHidden
+		lineageTag: 08ab7980-8dd0-43d8-bf75-3154db029291
+		summarizeBy: none
+		sourceColumn: patient_key
+
+	column encounter_key
+		dataType: string
+		isHidden
+		lineageTag: f69801dd-50fc-4d25-bad1-cebf99311259
+		summarizeBy: none
+		sourceColumn: encounter_key
+
+	column event_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 424c8907-5b0e-426d-a260-3a9cb45df0ea
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 3e910902-20ad-43f9-ab35-2c750c811212
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 47735a72-aded-43e3-ba48-6c32bc39959d
+			defaultHierarchy: LocalDateTable_1dbe1d4a-c618-4b72-a1bd-809482c0a850.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column system
+		dataType: string
+		lineageTag: 3c8006c2-2b56-4085-afe5-8e0966b9e55d
+		summarizeBy: none
+		sourceColumn: system
+
+	column code
+		dataType: string
+		lineageTag: 7d6fdb3b-2347-43db-a302-e3e6a5e64bc7
+		summarizeBy: none
+		sourceColumn: code
+
+	partition fact_condition = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_condition.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"event_key", type text}, {"patient_key", type text}, {"encounter_key", type text}, {"event_date", type date}, {"end_date", type date}, {"system", type text}, {"code", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

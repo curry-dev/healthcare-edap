@@ -1,0 +1,42 @@
+table bridge_fhir_code
+	lineageTag: a28b4d2c-f67d-4f6c-bda6-91197011dabf
+
+	column resource_key
+		dataType: string
+		isHidden
+		lineageTag: 0fe2cfbd-3d18-42c6-b8c1-99fc3c251b29
+		summarizeBy: none
+		sourceColumn: resource_key
+
+	column coding_key
+		dataType: string
+		isHidden
+		lineageTag: 9d58a890-d738-4fe9-b472-30e9b4090c0e
+		summarizeBy: none
+		sourceColumn: coding_key
+
+	column system
+		dataType: string
+		lineageTag: 6521caaf-7e3e-490c-967c-de5f42245eff
+		summarizeBy: none
+		sourceColumn: system
+
+	column code
+		dataType: string
+		lineageTag: 7b60f674-a0d4-43f3-8b06-af74f8c6e63d
+		summarizeBy: none
+		sourceColumn: code
+
+	partition bridge_fhir_code = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\bridge_fhir_code.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"resource_key", type text}, {"coding_key", type text}, {"system", type text}, {"code", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

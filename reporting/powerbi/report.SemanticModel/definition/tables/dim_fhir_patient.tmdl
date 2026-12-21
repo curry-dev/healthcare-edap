@@ -1,0 +1,39 @@
+table dim_fhir_patient
+	lineageTag: b8309fca-2e7f-4919-a6cb-c72b83c029d5
+
+	measure 'FHIR Patients' = DISTINCTCOUNTNOBLANK(dim_fhir_patient[patient_key])
+		formatString: #,0
+		lineageTag: 1c89681a-3e59-491d-a45c-790b6009d66d
+
+	column patient_key
+		dataType: string
+		isHidden
+		lineageTag: 6134b0ac-0d03-4457-a4ca-2c4ad6ec5cf7
+		summarizeBy: none
+		sourceColumn: patient_key
+
+	column birth_year
+		dataType: int64
+		lineageTag: e8ba93b2-f093-48dd-94a6-4d654eb7cf14
+		summarizeBy: none
+		sourceColumn: birth_year
+
+	column gender
+		dataType: string
+		lineageTag: 100042f5-fbf5-4ddd-8706-eea923180140
+		summarizeBy: none
+		sourceColumn: gender
+
+	partition dim_fhir_patient = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_fhir_patient.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"patient_key", type text}, {"birth_year", Int64.Type}, {"gender", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

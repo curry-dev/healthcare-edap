@@ -1,0 +1,38 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["ExportFolder","dim_date","dim_fhir_patient","dim_organization","dim_patient","dim_payer","dim_provider","bridge_fhir_code","fact_claim","fact_condition","fact_encounter","fact_fhir_resource","fact_medication","fact_observation","fact_procedure"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table dim_date
+ref table dim_fhir_patient
+ref table dim_organization
+ref table dim_patient
+ref table dim_payer
+ref table dim_provider
+ref table bridge_fhir_code
+ref table fact_claim
+ref table fact_condition
+ref table fact_encounter
+ref table fact_fhir_resource
+ref table fact_medication
+ref table fact_observation
+ref table fact_procedure
+ref table DateTableTemplate_dcb7df11-bd91-430f-bfad-9322e2493f67
+ref table LocalDateTable_8d6bbe41-ee6d-4d60-9d39-dd0ef852d428
+ref table LocalDateTable_1dbe1d4a-c618-4b72-a1bd-809482c0a850
+ref table LocalDateTable_b8efc175-6c19-4e68-84cf-379064b3bc54
+ref table LocalDateTable_61bf44d9-8443-476c-b538-7b9578fce7b4
+ref table LocalDateTable_7a1ace15-1962-41ea-9981-c5a0f2ea3422
+ref table LocalDateTable_ea145ef5-d547-421c-85a4-d204b7d93512
+
+ref cultureInfo en-US
+

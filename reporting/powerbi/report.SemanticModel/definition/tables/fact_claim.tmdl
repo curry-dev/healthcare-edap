@@ -1,0 +1,170 @@
+table fact_claim
+	lineageTag: 96437812-6ad9-495f-bc61-51f1679540ac
+
+	measure 'Total Claims' = COUNTROWS(fact_claim)
+		formatString: #,0
+		lineageTag: cec13eaf-4cd7-4e82-b775-714a3212ca85
+
+	measure 'Primary Outstanding' = SUM(fact_claim[outstanding1])
+		formatString: $#,0.00
+		lineageTag: fd991def-4d6e-4858-9fca-dca62307c6f3
+
+	measure 'Secondary Outstanding' = SUM(fact_claim[outstanding2])
+		formatString: $#,0.00
+		lineageTag: aa93cdfa-c6b8-46ce-9ac2-5dfd24327d96
+
+	measure 'Other Outstanding' = SUM(fact_claim[outstandingp])
+		formatString: $#,0.00
+		lineageTag: 927be656-438c-447e-96e1-f5f12b90d439
+
+	column claim_key
+		dataType: string
+		isHidden
+		lineageTag: 407e9443-a0f3-479d-9b3b-a703c51f8fff
+		summarizeBy: none
+		sourceColumn: claim_key
+
+	column patient_key
+		dataType: string
+		isHidden
+		lineageTag: 3f1d222c-c09b-49a9-894b-acebd9dad8a7
+		summarizeBy: none
+		sourceColumn: patient_key
+
+	column provider_key
+		dataType: string
+		isHidden
+		lineageTag: 94f4cfbe-4769-4557-aef8-99c6fe4c4e99
+		summarizeBy: none
+		sourceColumn: provider_key
+
+	column encounter_key
+		dataType: string
+		isHidden
+		lineageTag: da706416-26ef-44c4-99a1-ed2f5e296c1a
+		summarizeBy: none
+		sourceColumn: encounter_key
+
+	column primary_payer_key
+		dataType: string
+		isHidden
+		lineageTag: ea18353f-85a7-426e-a7a9-14d2d6ee2532
+		summarizeBy: none
+		sourceColumn: primary_payer_key
+
+	column secondary_payer_key
+		dataType: string
+		isHidden
+		lineageTag: e8187103-cfdb-4d40-bded-bf2b407cc735
+		summarizeBy: none
+		sourceColumn: secondary_payer_key
+
+	column event_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: d5d22fac-94cf-40a6-a299-273677fc5178
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status1
+		dataType: string
+		lineageTag: b7c14bea-f26c-40cc-8c13-11780f7fc6f1
+		summarizeBy: none
+		sourceColumn: status1
+
+	column status2
+		dataType: string
+		lineageTag: b79bc1c0-c3ff-4fad-9635-7a1f84b8b2c1
+		summarizeBy: none
+		sourceColumn: status2
+
+	column statusp
+		dataType: string
+		lineageTag: 0a48ada6-9994-4e25-be0d-93e65c251148
+		summarizeBy: none
+		sourceColumn: statusp
+
+	column outstanding1
+		dataType: decimal
+		formatString: $#,0.00
+		lineageTag: aa58c3d4-2084-471b-9476-cc09983a5cfb
+		summarizeBy: none
+		sourceColumn: outstanding1
+
+	column outstanding2
+		dataType: decimal
+		formatString: $#,0.00
+		lineageTag: 7e24206d-5e91-44bf-8e1a-dabeb1c800a7
+		summarizeBy: none
+		sourceColumn: outstanding2
+
+	column outstandingp
+		dataType: decimal
+		formatString: $#,0.00
+		lineageTag: 4c489cc1-558d-4b1b-aa18-aa5b33204de0
+		summarizeBy: none
+		sourceColumn: outstandingp
+
+	column diagnosis1
+		dataType: string
+		lineageTag: 65a23d4a-4b6c-45a8-9191-32f7f3bf9add
+		summarizeBy: none
+		sourceColumn: diagnosis1
+
+	column diagnosis2
+		dataType: string
+		lineageTag: 0e290154-d9e4-48b6-b3b9-95492bd2810a
+		summarizeBy: none
+		sourceColumn: diagnosis2
+
+	column diagnosis3
+		dataType: string
+		lineageTag: e3ca3c1b-c92b-46b1-8c83-26479bf8f0a8
+		summarizeBy: none
+		sourceColumn: diagnosis3
+
+	column diagnosis4
+		dataType: string
+		lineageTag: d9dcf901-dab4-4f8a-bde2-b1918a467a47
+		summarizeBy: none
+		sourceColumn: diagnosis4
+
+	column diagnosis5
+		dataType: string
+		lineageTag: e5226eca-ebf5-46ca-83a4-458b96a527f0
+		summarizeBy: none
+		sourceColumn: diagnosis5
+
+	column diagnosis6
+		dataType: string
+		lineageTag: 871f07d7-3874-4baa-ac41-b5e90086345d
+		summarizeBy: none
+		sourceColumn: diagnosis6
+
+	column diagnosis7
+		dataType: string
+		lineageTag: 17092a84-6e61-46c2-bbf3-8ef60b9115ed
+		summarizeBy: none
+		sourceColumn: diagnosis7
+
+	column diagnosis8
+		dataType: string
+		lineageTag: 9c76af9b-456c-4bde-9ac7-53181de42bae
+		summarizeBy: none
+		sourceColumn: diagnosis8
+
+	partition fact_claim = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_claim.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"claim_key", type text}, {"patient_key", type text}, {"provider_key", type text}, {"encounter_key", type text}, {"primary_payer_key", type text}, {"secondary_payer_key", type text}, {"event_date", type date}, {"status1", type text}, {"status2", type text}, {"statusp", type text}, {"outstanding1", Currency.Type}, {"outstanding2", Currency.Type}, {"outstandingp", Currency.Type}, {"diagnosis1", type text}, {"diagnosis2", type text}, {"diagnosis3", type text}, {"diagnosis4", type text}, {"diagnosis5", type text}, {"diagnosis6", type text}, {"diagnosis7", type text}, {"diagnosis8", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

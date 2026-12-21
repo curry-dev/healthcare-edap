@@ -1,0 +1,89 @@
+table fact_procedure
+	lineageTag: ffb99930-aa77-4fae-a941-9d78ae11a4b7
+
+	measure 'Procedure Records' = COUNTROWS(fact_procedure)
+		formatString: #,0
+		lineageTag: c0ebd10d-9104-4325-82c3-52659b2d228f
+
+	measure 'Procedure Base Cost' = SUM(fact_procedure[base_cost])
+		formatString: $#,0.00
+		lineageTag: adf7d11f-41db-4dbf-82e4-42b4293d21e8
+
+	column event_key
+		dataType: string
+		isHidden
+		lineageTag: f7edaafe-ee51-4629-bceb-c2873eff051e
+		summarizeBy: none
+		sourceColumn: event_key
+
+	column patient_key
+		dataType: string
+		isHidden
+		lineageTag: 32ca374f-5abc-48a5-ab3d-2298af3dd548
+		summarizeBy: none
+		sourceColumn: patient_key
+
+	column encounter_key
+		dataType: string
+		isHidden
+		lineageTag: 9ec8d775-fbad-4c4a-bdda-9eb2afaaffcb
+		summarizeBy: none
+		sourceColumn: encounter_key
+
+	column event_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: d2bf881e-fa82-4205-a8a8-101230be6f74
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 4dbe75e8-ecb6-42fa-b637-ab9f8e37aed1
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 5270c6da-4b76-4c3d-b376-2e9d47d39bdb
+			defaultHierarchy: LocalDateTable_ea145ef5-d547-421c-85a4-d204b7d93512.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column system
+		dataType: string
+		lineageTag: 5520ea4c-125b-4f7d-8da0-455bc4d16007
+		summarizeBy: none
+		sourceColumn: system
+
+	column code
+		dataType: string
+		lineageTag: 076b0101-395a-4e1e-90ac-006de8865527
+		summarizeBy: none
+		sourceColumn: code
+
+	column base_cost
+		dataType: decimal
+		formatString: $#,0.00
+		lineageTag: 2d9c73f3-3ead-4fdd-b2e3-3f2fe9e38bf6
+		summarizeBy: sum
+		sourceColumn: base_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_procedure = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_procedure.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"event_key", type text}, {"patient_key", type text}, {"encounter_key", type text}, {"event_date", type date}, {"end_date", type date}, {"system", type text}, {"code", type text}, {"base_cost", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,96 @@
+table fact_fhir_resource
+	lineageTag: 09442ba2-4e64-47b1-8355-ab9e9e4cde31
+
+	measure 'FHIR Resources' = COUNTROWS(fact_fhir_resource)
+		formatString: #,0
+		lineageTag: da8d57f1-c642-4a48-bf2e-ece967530ff5
+
+	column resource_key
+		dataType: string
+		isHidden
+		lineageTag: 5c8d88fa-8070-4a4c-9480-267813836c92
+		summarizeBy: none
+		sourceColumn: resource_key
+
+	column patient_key
+		dataType: string
+		isHidden
+		lineageTag: f96dd53e-ea90-4d45-9e25-27a9d57a860d
+		summarizeBy: none
+		sourceColumn: patient_key
+
+	column resource_type
+		dataType: string
+		lineageTag: 4c1c257a-2ee1-43c5-989d-e48588db94ea
+		summarizeBy: none
+		sourceColumn: resource_type
+
+	column status
+		dataType: string
+		lineageTag: d8a99f4f-dfcf-4940-94fd-6067f1ce3c4e
+		summarizeBy: none
+		sourceColumn: status
+
+	column event_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: dd871ada-f7b9-4895-a8ec-44b94d2ca9ae
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 712ae05e-2cee-44b9-88b7-8cba819c89e1
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 88dd6890-501e-426c-ad84-eb6dea32b1a3
+			defaultHierarchy: LocalDateTable_61bf44d9-8443-476c-b538-7b9578fce7b4.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column numeric_value
+		dataType: double
+		lineageTag: 5eed3a85-d9ac-4322-b76d-a3b68b67dad9
+		summarizeBy: sum
+		sourceColumn: numeric_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit
+		dataType: string
+		lineageTag: 6ad9f9d6-0b44-4fe3-a77d-8cb7c85e7a63
+		summarizeBy: none
+		sourceColumn: unit
+
+	column outcome
+		dataType: string
+		lineageTag: 39bd9127-96b9-490f-bc55-18a5c4afdd0e
+		summarizeBy: none
+		sourceColumn: outcome
+
+	column encounter_key
+		dataType: string
+		isHidden
+		lineageTag: 07d4d7ba-0252-4651-8a04-d329e1e946f0
+		summarizeBy: none
+		sourceColumn: encounter_key
+
+	partition fact_fhir_resource = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_fhir_resource.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"resource_key", type text}, {"patient_key", type text}, {"resource_type", type text}, {"status", type text}, {"event_date", type date}, {"end_date", type date}, {"numeric_value", type number}, {"unit", type text}, {"outcome", type text}, {"encounter_key", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,120 @@
+table fact_medication
+	lineageTag: 671a25f3-ca98-48c4-bcfe-98391ed772ee
+
+	measure 'Medication Records' = COUNTROWS(fact_medication)
+		formatString: #,0
+		lineageTag: 7f358f8c-2f18-42a3-b38f-b23481930cca
+
+	measure 'Medication Cost' = SUM(fact_medication[totalcost])
+		formatString: $#,0.00
+		lineageTag: 063630a6-4337-4965-b42c-f65a591738f1
+
+	measure 'Medication Coverage' = SUM(fact_medication[payer_coverage])
+		formatString: $#,0.00
+		lineageTag: 449dd32c-a5f8-4934-be06-b579b0a5cc6b
+
+	column event_key
+		dataType: string
+		isHidden
+		lineageTag: 1b723e04-c7ea-4b88-9c1a-47ca8ed50b76
+		summarizeBy: none
+		sourceColumn: event_key
+
+	column patient_key
+		dataType: string
+		isHidden
+		lineageTag: 6e4d29a0-60d9-44c2-95c7-c72c2bb3135b
+		summarizeBy: none
+		sourceColumn: patient_key
+
+	column encounter_key
+		dataType: string
+		isHidden
+		lineageTag: 3c059c6d-29e5-403d-85b8-9a8b1c5adb01
+		summarizeBy: none
+		sourceColumn: encounter_key
+
+	column payer_key
+		dataType: string
+		isHidden
+		lineageTag: 7f105c60-7748-4336-bd5b-9c819d191d77
+		summarizeBy: none
+		sourceColumn: payer_key
+
+	column event_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 7006008f-15e6-47d6-b106-9bc752364797
+		summarizeBy: none
+		sourceColumn: event_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 42d75151-70f0-42cc-864f-f03f12791e63
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 3b24870e-a89a-4049-b29a-5edacafa2fd6
+			defaultHierarchy: LocalDateTable_7a1ace15-1962-41ea-9981-c5a0f2ea3422.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column code
+		dataType: string
+		lineageTag: ad3722d6-60fd-4c56-9e6c-bc1787bf9b36
+		summarizeBy: none
+		sourceColumn: code
+
+	column base_cost
+		dataType: decimal
+		formatString: $#,0.00
+		lineageTag: 9ac6addd-e6dd-4d35-99ba-f95570858b66
+		summarizeBy: sum
+		sourceColumn: base_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column payer_coverage
+		dataType: decimal
+		formatString: $#,0.00
+		lineageTag: 6838f430-a65b-4d71-9bb9-9b1d44cb1718
+		summarizeBy: sum
+		sourceColumn: payer_coverage
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispenses
+		dataType: int64
+		lineageTag: 508983a6-790e-4a02-864c-bbb73bcf9c8f
+		summarizeBy: sum
+		sourceColumn: dispenses
+
+		annotation SummarizationSetBy = Automatic
+
+	column totalcost
+		dataType: decimal
+		formatString: $#,0.00
+		lineageTag: 890f34df-a87f-480e-b382-1eb3e3a4ae80
+		summarizeBy: sum
+		sourceColumn: totalcost
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_medication = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\fact_medication.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"event_key", type text}, {"patient_key", type text}, {"encounter_key", type text}, {"payer_key", type text}, {"event_date", type date}, {"end_date", type date}, {"code", type text}, {"base_cost", Currency.Type}, {"payer_coverage", Currency.Type}, {"dispenses", Int64.Type}, {"totalcost", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
