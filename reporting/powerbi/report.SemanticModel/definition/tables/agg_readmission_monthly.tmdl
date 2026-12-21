@@ -1,0 +1,99 @@
+table agg_readmission_monthly
+	lineageTag: 84eefdbd-2cf9-4d27-a3cd-22fc8ea7b42e
+
+	measure 'Index Stays' = SUM ( agg_readmission_monthly[index_stays] )
+		formatString: #,0
+		lineageTag: 1efe3541-9d53-462f-8e01-6c03ef605879
+
+	measure 'Readmissions' = SUM ( agg_readmission_monthly[readmissions_30d] )
+		formatString: #,0
+		lineageTag: c1655518-d47b-4ef1-8001-f4dce1e1950c
+
+	measure 'Readmission Rate' = DIVIDE ( [Readmissions], [Index Stays] )
+		formatString: 0.0%
+		lineageTag: e4374727-0ec5-493c-b3bb-d9acd08b634b
+
+	measure 'Total Cost' = SUM ( agg_readmission_monthly[total_cost] )
+		formatString: $#,0.00
+		lineageTag: 272f6304-8546-4693-af78-16ae3673bffa
+
+	column discharge_month
+		dataType: dateTime
+		formatString: yyyy-MM
+		lineageTag: 0eeeb0d5-b5db-4a64-b637-d184b7e2fdb4
+		summarizeBy: none
+		sourceColumn: discharge_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hospital_name
+		dataType: string
+		lineageTag: 40b98ebe-65b0-42ae-a1cf-cbd2c3584faa
+		summarizeBy: none
+		sourceColumn: hospital_name
+
+	column payer_name
+		dataType: string
+		lineageTag: b7b1801b-ca0d-4a56-b883-fbed8d442f2d
+		summarizeBy: none
+		sourceColumn: payer_name
+
+	column condition_family
+		dataType: string
+		lineageTag: 2c9c843a-5214-4614-b2ee-1405d686d774
+		summarizeBy: none
+		sourceColumn: condition_family
+
+	column index_stays
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 82d43ea9-c670-4a79-afa4-a8b2c5b57ef5
+		summarizeBy: none
+		sourceColumn: index_stays
+
+	column readmissions_30d
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: ad7445d0-06e6-458f-a169-dd0fb83ad6c8
+		summarizeBy: none
+		sourceColumn: readmissions_30d
+
+	column total_cost
+		dataType: decimal
+		formatString: $#,0.00
+		isHidden
+		lineageTag: 1915aa05-3a3e-41bd-872e-0adc2c68e3bb
+		summarizeBy: none
+		sourceColumn: total_cost
+
+	column avg_length_of_stay_days
+		dataType: double
+		formatString: 0.0
+		isHidden
+		lineageTag: d2330650-0f1a-4d00-8cd3-ff980dee1186
+		summarizeBy: none
+		sourceColumn: avg_length_of_stay_days
+
+	column readmission_rate
+		dataType: double
+		formatString: 0.0%
+		isHidden
+		lineageTag: 1fb61198-def5-424b-a7f9-325179a8fa74
+		summarizeBy: none
+		sourceColumn: readmission_rate
+
+	partition agg_readmission_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ExportFolder & "\\agg_readmission_monthly.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"discharge_month", type date}, {"hospital_name", type text}, {"payer_name", type text}, {"condition_family", type text}, {"index_stays", Int64.Type}, {"readmissions_30d", Int64.Type}, {"total_cost", Currency.Type}, {"avg_length_of_stay_days", type number}, {"readmission_rate", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

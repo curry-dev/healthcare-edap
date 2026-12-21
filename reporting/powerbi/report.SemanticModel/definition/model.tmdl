@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["ExportFolder","dim_date","dim_fhir_patient","dim_organization","dim_patient","dim_payer","dim_provider","bridge_fhir_code","fact_claim","fact_condition","fact_encounter","fact_fhir_resource","fact_medication","fact_observation","fact_procedure"]
+annotation PBI_QueryOrder = ["ExportFolder","dim_date","dim_fhir_patient","dim_organization","dim_patient","dim_payer","dim_provider","bridge_fhir_code","fact_claim","fact_condition","fact_encounter","fact_fhir_resource","fact_medication","fact_observation","fact_procedure","agg_readmission_monthly"]
 
 annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
 
@@ -26,6 +26,7 @@ ref table fact_fhir_resource
 ref table fact_medication
 ref table fact_observation
 ref table fact_procedure
+ref table agg_readmission_monthly
 ref table DateTableTemplate_dcb7df11-bd91-430f-bfad-9322e2493f67
 ref table LocalDateTable_8d6bbe41-ee6d-4d60-9d39-dd0ef852d428
 ref table LocalDateTable_1dbe1d4a-c618-4b72-a1bd-809482c0a850

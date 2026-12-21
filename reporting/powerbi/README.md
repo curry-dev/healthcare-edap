@@ -158,3 +158,41 @@ years do not clutter the report.
   description of the data source for the portfolio.
 - Static snapshot: no automatic refresh. Re-export and point the Power Query
   parameter at a new snapshot to refresh when necessary.
+
+## Readmissions & Quality (page 6)
+
+The sixth PBIP report page uses the handbook's separate quality cohort, not
+`fact_encounter.readmission_30d_candidate`. The five existing pages retain the
+original exploratory metrics. The imported aggregate is
+`reporting/powerbi-data/agg_readmission_monthly.csv`; if ExportFolder points
+elsewhere, copy this CSV there alongside the 14 existing Parquet exports.
+No new relationship is required: all page visuals and the payer slicer use
+this single aggregate table. The original Parquet completion manifest is unchanged.
+
+To rebuild from the supplied **synthetic** landing pack, run from repo root:
+
+```powershell
+python .\reporting\build_readmissions.py "PATH_TO_HDP-Data-Pack.zip" --verify-handbook
+````
+
+This creates a local Gold-style `fact_inpatient_stay.csv` under
+`reporting/readmissions/` and the de-identified monthly CSV used by Power BI.
+The source is the landing pack, not reconstructed Gold fields: the original
+Gold fact does not retain the full timestamp, death-date and diagnosis-description
+inputs needed for the handbook calculation. The script does not change cloud
+Gold tables, ADF pipelines, or Databricks jobs. No cloud compute is required.
+Only use the committed patient-key/encounter-level fixture for synthetic data;
+production BI should expose the aggregate and not publish the stay-level extract.
+
+Expected unfiltered results (see `reporting/readmissions/reconciliation.json`):
+866 completed inpatient stays, 13 excluded from the index cohort, 853 index
+stays, 108 readmissions, 12.7% displayed rate, and $15,969,493.62 total index-stay
+cost. Coronary disease ranks highest (33 / 119 = 27.7%). The rate is computed
+from summed counts, never by averaging the per-row rate. The rule uses calendar
+days 0–30 to the next inpatient admission and excludes index stays with a death
+date on or before discharge, matching the handbook's simplified methodology.
+It is not a formal CMS quality measure.
+
+Close Desktop before pulling, reopen `reporting/powerbi/report.pbip`, and refresh
+in Desktop. Check the new page's headline cards and select a payer to verify all
+charts, table, and cards filter. Clear the slicer to return to the reconciled totals.

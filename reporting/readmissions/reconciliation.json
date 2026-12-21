@@ -1,0 +1,35 @@
+{
+  "inpatient_stays": 866,
+  "excluded_index_stays": 13,
+  "index_stays": 853,
+  "readmissions_30d": 108,
+  "readmission_rate_pct": 12.6612,
+  "total_cost": "15969493.62",
+  "aggregate_rows": 769,
+  "condition_families": [
+    {
+      "condition_family": "Coronary disease",
+      "index_stays": 119,
+      "readmissions": 33,
+      "rate_pct": 27.7311
+    },
+    {
+      "condition_family": "Other",
+      "index_stays": 702,
+      "readmissions": 73,
+      "rate_pct": 10.3989
+    },
+    {
+      "condition_family": "Heart failure",
+      "index_stays": 29,
+      "readmissions": 2,
+      "rate_pct": 6.8966
+    },
+    {
+      "condition_family": "COPD",
+      "index_stays": 3,
+      "readmissions": 0,
+      "rate_pct": 0.0
+    }
+  ]
+}
