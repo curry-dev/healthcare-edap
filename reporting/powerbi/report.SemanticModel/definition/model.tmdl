@@ -26,7 +26,6 @@ ref table fact_fhir_resource
 ref table fact_medication
 ref table fact_observation
 ref table fact_procedure
-ref table agg_readmission_monthly
 ref table DateTableTemplate_dcb7df11-bd91-430f-bfad-9322e2493f67
 ref table LocalDateTable_8d6bbe41-ee6d-4d60-9d39-dd0ef852d428
 ref table LocalDateTable_1dbe1d4a-c618-4b72-a1bd-809482c0a850
@@ -34,6 +33,7 @@ ref table LocalDateTable_b8efc175-6c19-4e68-84cf-379064b3bc54
 ref table LocalDateTable_61bf44d9-8443-476c-b538-7b9578fce7b4
 ref table LocalDateTable_7a1ace15-1962-41ea-9981-c5a0f2ea3422
 ref table LocalDateTable_ea145ef5-d547-421c-85a4-d204b7d93512
+ref table agg_readmission_monthly
 
 ref cultureInfo en-US
 

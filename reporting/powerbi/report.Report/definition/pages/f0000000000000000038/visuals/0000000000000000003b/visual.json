@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "0000000000000000003b",
   "position": {
     "x": 1302,
     "y": 28,
     "z": 2000,
-    "width": 276,
     "height": 78,
+    "width": 276,
     "tabOrder": 2000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_fhir_patient.birth_year",
-              "nativeQueryRef": "FHIR birth year"
+              "nativeQueryRef": "FHIR birth year",
+              "active": true
             }
           ]
         }

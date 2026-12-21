@@ -5,7 +5,7 @@ table agg_readmission_monthly
 		formatString: #,0
 		lineageTag: 1efe3541-9d53-462f-8e01-6c03ef605879
 
-	measure 'Readmissions' = SUM ( agg_readmission_monthly[readmissions_30d] )
+	measure Readmissions = SUM ( agg_readmission_monthly[readmissions_30d] )
 		formatString: #,0
 		lineageTag: c1655518-d47b-4ef1-8001-f4dce1e1950c
 
@@ -46,40 +46,40 @@ table agg_readmission_monthly
 
 	column index_stays
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: 82d43ea9-c670-4a79-afa4-a8b2c5b57ef5
 		summarizeBy: none
 		sourceColumn: index_stays
 
 	column readmissions_30d
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: ad7445d0-06e6-458f-a169-dd0fb83ad6c8
 		summarizeBy: none
 		sourceColumn: readmissions_30d
 
 	column total_cost
 		dataType: decimal
-		formatString: $#,0.00
 		isHidden
+		formatString: $#,0.00
 		lineageTag: 1915aa05-3a3e-41bd-872e-0adc2c68e3bb
 		summarizeBy: none
 		sourceColumn: total_cost
 
 	column avg_length_of_stay_days
 		dataType: double
-		formatString: 0.0
 		isHidden
+		formatString: 0.0
 		lineageTag: d2330650-0f1a-4d00-8cd3-ff980dee1186
 		summarizeBy: none
 		sourceColumn: avg_length_of_stay_days
 
 	column readmission_rate
 		dataType: double
-		formatString: 0.0%
 		isHidden
+		formatString: 0.0%
 		lineageTag: 1fb61198-def5-424b-a7f9-325179a8fa74
 		summarizeBy: none
 		sourceColumn: readmission_rate
@@ -97,3 +97,4 @@ table agg_readmission_monthly
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
+

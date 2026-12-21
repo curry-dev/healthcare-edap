@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "0000000000000000004c",
   "position": {
     "x": 1180,
     "y": 274,
     "z": 7000,
-    "width": 704,
     "height": 370,
+    "width": 704,
     "tabOrder": 7000
   },
   "visual": {
@@ -63,9 +63,72 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\",\"resize\":true},\"padding\":{\"left\":8,\"right\":58,\"top\":7,\"bottom\":7},\"encoding\":{\"y\":{\"field\":\"Condition family\",\"type\":\"nominal\",\"sort\":{\"field\":\"Readmission Rate\",\"order\":\"descending\"},\"axis\":{\"title\":null,\"labelLimit\":190,\"labelPadding\":8,\"domain\":false,\"ticks\":false,\"grid\":false}},\"x\":{\"field\":\"Readmission Rate\",\"type\":\"quantitative\",\"scale\":{\"zero\":true,\"nice\":true},\"axis\":{\"title\":null,\"format\":\".0%\",\"grid\":true,\"domain\":false,\"ticks\":false,\"tickCount\":5}},\"opacity\":{\"condition\":{\"test\":{\"field\":\"__selected__\",\"equal\":\"off\"},\"value\":0.28},\"value\":1},\"tooltip\":[{\"field\":\"Condition family\",\"type\":\"nominal\",\"title\":\"Condition family\"},{\"field\":\"Readmission Rate\",\"type\":\"quantitative\",\"title\":\"Readmission Rate\",\"format\":\".1%\"}]},\"layer\":[{\"mark\":{\"type\":\"bar\",\"height\":19,\"cornerRadiusEnd\":7,\"color\":\"#25A5BA\",\"tooltip\":true}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"middle\",\"dx\":6,\"font\":\"Nunito, Segoe UI, sans-serif\",\"fontSize\":12,\"color\":\"#EFF3FA\"},\"encoding\":{\"text\":{\"field\":\"Readmission Rate\",\"type\":\"quantitative\",\"format\":\".1%\"}}}],\"config\":{\"background\":\"transparent\",\"view\":{\"stroke\":null},\"font\":\"Nunito, Segoe UI, sans-serif\",\"axis\":{\"labelFont\":\"Nunito, Segoe UI, sans-serif\",\"labelFontSize\":12,\"labelColor\":\"#B6C2D2\",\"gridColor\":\"#435069\",\"gridDash\":[2,4],\"gridOpacity\":0.62,\"titleFont\":\"Nunito, Segoe UI, sans-serif\",\"titleColor\":\"#EFF3FA\"},\"text\":{\"font\":\"Nunito, Segoe UI, sans-serif\"}}}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -248,70 +311,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "objects": {
-      "vega": [
-        {
-          "properties": {
-            "jsonSpec": {
-              "expr": {
-                "Literal": {
-                  "Value": "'{\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\",\"resize\":true},\"padding\":{\"left\":8,\"right\":58,\"top\":7,\"bottom\":7},\"encoding\":{\"y\":{\"field\":\"Condition family\",\"type\":\"nominal\",\"sort\":{\"field\":\"Readmission Rate\",\"order\":\"descending\"},\"axis\":{\"title\":null,\"labelLimit\":190,\"labelPadding\":8,\"domain\":false,\"ticks\":false,\"grid\":false}},\"x\":{\"field\":\"Readmission Rate\",\"type\":\"quantitative\",\"scale\":{\"zero\":true,\"nice\":true},\"axis\":{\"title\":null,\"format\":\".0%\",\"grid\":true,\"domain\":false,\"ticks\":false,\"tickCount\":5}},\"opacity\":{\"condition\":{\"test\":{\"field\":\"__selected__\",\"equal\":\"off\"},\"value\":0.28},\"value\":1},\"tooltip\":[{\"field\":\"Condition family\",\"type\":\"nominal\",\"title\":\"Condition family\"},{\"field\":\"Readmission Rate\",\"type\":\"quantitative\",\"title\":\"Readmission Rate\",\"format\":\".1%\"}]},\"layer\":[{\"mark\":{\"type\":\"bar\",\"height\":19,\"cornerRadiusEnd\":7,\"color\":\"#25A5BA\",\"tooltip\":true}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"middle\",\"dx\":6,\"font\":\"Nunito, Segoe UI, sans-serif\",\"fontSize\":12,\"color\":\"#EFF3FA\"},\"encoding\":{\"text\":{\"field\":\"Readmission Rate\",\"type\":\"quantitative\",\"format\":\".1%\"}}}],\"config\":{\"background\":\"transparent\",\"view\":{\"stroke\":null},\"font\":\"Nunito, Segoe UI, sans-serif\",\"axis\":{\"labelFont\":\"Nunito, Segoe UI, sans-serif\",\"labelFontSize\":12,\"labelColor\":\"#B6C2D2\",\"gridColor\":\"#435069\",\"gridDash\":[2,4],\"gridOpacity\":0.62,\"titleFont\":\"Nunito, Segoe UI, sans-serif\",\"titleColor\":\"#EFF3FA\"},\"text\":{\"font\":\"Nunito, Segoe UI, sans-serif\"}}}'"
-                }
-              }
-            },
-            "jsonConfig": {
-              "expr": {
-                "Literal": {
-                  "Value": "'{}'"
-                }
-              }
-            },
-            "provider": {
-              "expr": {
-                "Literal": {
-                  "Value": "'vegaLite'"
-                }
-              }
-            },
-            "renderMode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'svg'"
-                }
-              }
-            },
-            "enableSelection": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "selectionMode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'simple'"
-                }
-              }
-            },
-            "enableHighlight": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "enableTooltips": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
+    "drillFilterOtherVisuals": true
   }
 }

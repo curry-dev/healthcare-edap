@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "00000000000000000018",
   "position": {
     "x": 970,
     "y": 274,
     "z": 9000,
-    "width": 914,
     "height": 370,
+    "width": 914,
     "tabOrder": 9000
   },
   "visual": {
@@ -63,9 +63,72 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\",\"resize\":true},\"padding\":{\"left\":8,\"right\":58,\"top\":7,\"bottom\":7},\"encoding\":{\"y\":{\"field\":\"Encounter class\",\"type\":\"nominal\",\"sort\":{\"field\":\"Total Encounters\",\"order\":\"descending\"},\"axis\":{\"title\":null,\"labelLimit\":190,\"labelPadding\":8,\"domain\":false,\"ticks\":false,\"grid\":false}},\"x\":{\"field\":\"Total Encounters\",\"type\":\"quantitative\",\"scale\":{\"zero\":true,\"nice\":true},\"axis\":{\"title\":null,\"format\":\"~s\",\"grid\":true,\"domain\":false,\"ticks\":false,\"tickCount\":5}},\"opacity\":{\"condition\":{\"test\":{\"field\":\"__selected__\",\"equal\":\"off\"},\"value\":0.28},\"value\":1},\"tooltip\":[{\"field\":\"Encounter class\",\"type\":\"nominal\",\"title\":\"Encounter class\"},{\"field\":\"Total Encounters\",\"type\":\"quantitative\",\"title\":\"Total Encounters\",\"format\":\",.0f\"}]},\"layer\":[{\"mark\":{\"type\":\"bar\",\"height\":14,\"cornerRadiusEnd\":7,\"color\":\"#25A5BA\",\"tooltip\":true}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"middle\",\"dx\":6,\"font\":\"Nunito, Segoe UI, sans-serif\",\"fontSize\":12,\"color\":\"#EFF3FA\"},\"encoding\":{\"text\":{\"field\":\"Total Encounters\",\"type\":\"quantitative\",\"format\":\"~s\"}}}],\"config\":{\"background\":\"transparent\",\"view\":{\"stroke\":null},\"font\":\"Nunito, Segoe UI, sans-serif\",\"axis\":{\"labelFont\":\"Nunito, Segoe UI, sans-serif\",\"labelFontSize\":12,\"labelColor\":\"#B6C2D2\",\"gridColor\":\"#435069\",\"gridDash\":[2,4],\"gridOpacity\":0.62,\"titleFont\":\"Nunito, Segoe UI, sans-serif\",\"titleColor\":\"#EFF3FA\"},\"text\":{\"font\":\"Nunito, Segoe UI, sans-serif\"}}}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -248,70 +311,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "objects": {
-      "vega": [
-        {
-          "properties": {
-            "jsonSpec": {
-              "expr": {
-                "Literal": {
-                  "Value": "'{\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\",\"resize\":true},\"padding\":{\"left\":8,\"right\":58,\"top\":7,\"bottom\":7},\"encoding\":{\"y\":{\"field\":\"Encounter class\",\"type\":\"nominal\",\"sort\":{\"field\":\"Total Encounters\",\"order\":\"descending\"},\"axis\":{\"title\":null,\"labelLimit\":190,\"labelPadding\":8,\"domain\":false,\"ticks\":false,\"grid\":false}},\"x\":{\"field\":\"Total Encounters\",\"type\":\"quantitative\",\"scale\":{\"zero\":true,\"nice\":true},\"axis\":{\"title\":null,\"format\":\"~s\",\"grid\":true,\"domain\":false,\"ticks\":false,\"tickCount\":5}},\"opacity\":{\"condition\":{\"test\":{\"field\":\"__selected__\",\"equal\":\"off\"},\"value\":0.28},\"value\":1},\"tooltip\":[{\"field\":\"Encounter class\",\"type\":\"nominal\",\"title\":\"Encounter class\"},{\"field\":\"Total Encounters\",\"type\":\"quantitative\",\"title\":\"Total Encounters\",\"format\":\",.0f\"}]},\"layer\":[{\"mark\":{\"type\":\"bar\",\"height\":14,\"cornerRadiusEnd\":7,\"color\":\"#25A5BA\",\"tooltip\":true}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"middle\",\"dx\":6,\"font\":\"Nunito, Segoe UI, sans-serif\",\"fontSize\":12,\"color\":\"#EFF3FA\"},\"encoding\":{\"text\":{\"field\":\"Total Encounters\",\"type\":\"quantitative\",\"format\":\"~s\"}}}],\"config\":{\"background\":\"transparent\",\"view\":{\"stroke\":null},\"font\":\"Nunito, Segoe UI, sans-serif\",\"axis\":{\"labelFont\":\"Nunito, Segoe UI, sans-serif\",\"labelFontSize\":12,\"labelColor\":\"#B6C2D2\",\"gridColor\":\"#435069\",\"gridDash\":[2,4],\"gridOpacity\":0.62,\"titleFont\":\"Nunito, Segoe UI, sans-serif\",\"titleColor\":\"#EFF3FA\"},\"text\":{\"font\":\"Nunito, Segoe UI, sans-serif\"}}}'"
-                }
-              }
-            },
-            "jsonConfig": {
-              "expr": {
-                "Literal": {
-                  "Value": "'{}'"
-                }
-              }
-            },
-            "provider": {
-              "expr": {
-                "Literal": {
-                  "Value": "'vegaLite'"
-                }
-              }
-            },
-            "renderMode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'svg'"
-                }
-              }
-            },
-            "enableSelection": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "selectionMode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'simple'"
-                }
-              }
-            },
-            "enableHighlight": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "enableTooltips": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
+    "drillFilterOtherVisuals": true
   }
 }

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "0000000000000000002f",
   "position": {
     "x": 1594,
     "y": 28,
     "z": 3000,
-    "width": 276,
     "height": 78,
+    "width": 276,
     "tabOrder": 3000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_patient.race",
-              "nativeQueryRef": "Patient race"
+              "nativeQueryRef": "Patient race",
+              "active": true
             }
           ]
         }
